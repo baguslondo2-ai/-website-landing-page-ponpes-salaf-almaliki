@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --font-heading: "Bricolage Grotesque", "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #E8EFEA;
+    color: #1e293b;
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: #E8EFEA;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Light Neumorphism 3D System (#E8EFEA) — 60 FPS, zero backdrop-blur, zero transition-all */
+.neu-card {
+  background-color: #E8EFEA;
+  color: #1e293b;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.neu-card-interactive {
+  background-color: #E8EFEA;
+  color: #1e293b;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.neu-card-interactive:not([data-magnetic="true"]):hover {
+  transform: translateY(-6px);
+}
+
+.neu-surface-inset {
+  background-color: #E3EBE6;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 4px 4px 8px #c4d0c9,
+    inset -4px -4px 8px #ffffff;
+}
+
+.neu-surface-raised {
+  background-color: #E8EFEA;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    5px 5px 12px #c4d0c9,
+    -5px -5px 12px #ffffff;
+}
+
+.neu-input {
+  background-color: #E3EBE6;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #1e293b;
+  box-shadow:
+    inset 4px 4px 8px #c4d0c9,
+    inset -4px -4px 8px #ffffff;
+  transition: border-color 150ms ease;
+}
+
+.neu-input::placeholder {
+  color: #64748b;
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow:
+    inset 4px 4px 8px #c4d0c9,
+    inset -4px -4px 8px #ffffff,
+    0 0 0 2px rgba(11, 93, 67, 0.4);
+}
+
+/* Tombol Neumorphism 3D Timbul (8pt Grid & Figma Elevation) */
+.btn-neu-3d {
+  background-color: #E8EFEA;
+  color: #084B36;
+  font-weight: 600;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    5px 5px 10px #c4d0c9,
+    -5px -5px 10px #ffffff;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.btn-neu-3d:not([data-motion-btn="true"]):hover {
+  transform: translateY(-2px);
+}
+
+.btn-neu-3d:not([data-motion-btn="true"]):active {
+  transform: scale(0.95);
+  box-shadow:
+    inset 4px 4px 8px #c4d0c9,
+    inset -4px -4px 8px #ffffff;
+}
+
+.btn-neu-3d[data-motion-btn="true"] {
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tombol Aksi Utama Hijau 3D Emerald + Efek Kilau 60 FPS */
+.btn-emerald-3d {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, #0E7454 0%, #084B36 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(110, 231, 183, 0.5);
+  border-bottom: 3px solid #03261B;
+  box-shadow: 0 6px 14px rgba(8, 75, 54, 0.3);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+  will-change: transform;
+}
+
+.btn-emerald-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-emerald-3d:not([data-motion-btn="true"]):hover {
+  transform: translateY(-2px);
+}
+
+.btn-emerald-3d:hover::after {
+  transform: translateX(110%);
+}
+
+.btn-emerald-3d:not([data-motion-btn="true"]):active {
+  transform: scale(0.95);
+}
+
+.btn-emerald-3d[data-motion-btn="true"] {
+  transition: opacity 150ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.outlined-kinetic-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(6, 78, 59, 0.25);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-card-interactive,
+  .btn-neu-3d,
+  .btn-emerald-3d,
+  .btn-emerald-3d::after {
+    transition: none;
+    animation: none;
+  }
+  .neu-card-interactive:hover,
+  .btn-neu-3d:hover,
+  .btn-emerald-3d:hover,
+  .btn-neu-3d:active,
+  .btn-emerald-3d:active {
+    transform: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #063A29 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

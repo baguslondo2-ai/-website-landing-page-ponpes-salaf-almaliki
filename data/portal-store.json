@@ -1,0 +1,428 @@
+{
+  "settings": {
+    "navbar_logo_url": "https://cdn.phototourl.com/member/2026-12-08-4565afd6-dace-4ca4-b715-69c582246fbb.png",
+    "logo_ponpes_url": "https://cdn.phototourl.com/member/2026-12-08-32220b54-dca3-4d8d-a5cb-7bc2745f8c2f.webp",
+    "logo_banom_url": "https://cdn.phototourl.com/member/2026-12-08-db2a2358-f5b9-4294-b02c-1d10fc40aff4.png",
+    "heroBannerUrl": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+    "fotoPengasuhUrl": "/src/assets/images/logo_al_maliki_1796700037085.jpg",
+    "fotoProfilUrl": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+    "galeriItems": [
+      {
+        "url": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+        "caption": "Kompleks Masjid & Pendopo Pengajian Utama Pondok Pesantren Salaf Al Maliki"
+      },
+      {
+        "url": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+        "caption": "Kajian Kitab Kuning Muktabarah dengan Metode Sorogan & Bandongan"
+      },
+      {
+        "url": "/src/assets/images/logo_al_maliki_1796700037085.jpg",
+        "caption": "Lambang Resmi & Sanad Keilmuan Ahlussunnah wal Jamaah"
+      }
+    ],
+    "judulUtama": "PONDOK PESANTREN SALAF AL MALIKI PEKALONGAN",
+    "namaPengasuh": "Romo KH. M. Saifuddin Amirin",
+    "sambutanPengasuh": "Menuntut ilmu agama adalah cahaya yang menuntun akhlak dan pengabdian umat. Di Pondok Pesantren Salaf Al Maliki, santri ditempa melalui sanad keilmuan kitab kuning yang murni, adab kepada guru dan orang tua, serta kesiapan menatap zaman tanpa kehilangan jati diri salafiyah.",
+    "sejarahParagraf": "Pondok Pesantren Salaf Al Maliki berdiri di kawasan Jenggot, Pekalongan Selatan, sebagai wujud ikhtiar menjaga kesinambungan tradisi tafaqquh fid-din di tengah masyarakat kota santri Pekalongan.\n\nDi bawah asuhan Romo KH. M. Saifuddin Amirin, pesantren ini menumbuhkan iklim belajar yang berakar kuat pada sanad keilmuan ulama salafus shalih—menggabungkan kedisiplinan mengaji kitab kuning, pembiasaan ibadah berjamaah, serta kemandirian hidup di asrama.\n\nHingga kini, Pondok Pesantren Salaf Al Maliki terus berkembang dengan sistem Madrasah Diniyah yang tertata dari tingkat Tsanawiyah hingga Aliyah serta layanan administrasi terpadu bagi santri putra, santri putri, dan wali santri.",
+    "visiPondok": "Mencetak generasi santri yang mutafaqqih fid-din, berakhlakul karimah, berpegang teguh pada ajaran Ahlussunnah wal Jamaah An-Nahdliyah, serta siap berkhidmah bagi umat dan bangsa.",
+    "misiPondok": "Menyelenggarakan pengajian kitab kuning secara intensif melalui metode sorogan, bandongan, dan bahtsul masail.\nMengelola Madrasah Diniyah Salafiyah berjenjang dari tingkat 1 Tsanawiyah sampai 3 Aliyah secara tertib dan terukur.\nMembiasakan kehidupan santri yang disiplin dalam ibadah berjamaah, qiyamullail, dzikir, dan akhlak khidmah.\nMembangun tata kelola pesantren yang amanah dan terintegrasi melalui sistem informasi kepengurusan dan madrasah.",
+    "alamatLengkap": "Jl. Pelita 3 Gg. KH. Amirin No. 53, Jenggot, Kec. Pekalongan Selatan, Kota Pekalongan 51133",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Jl.+Pelita+3+Gg.+KH.+Amirin+No.+53,+Jenggot,+Pekalongan+Selatan,+Kota+Pekalongan+51133",
+    "waPanitiaPutra": "6285700005113",
+    "waPanitiaPutri": "6285800005114",
+    "waSekretariat": "6282300005115",
+    "psbDibuka": true,
+    "psbTutupPesan": "Pendaftaran Santri Baru (PSB) gelombang berjalan sedang ditutup sementara. Silakan hubungi Panitia PSB melalui menu Contact Person untuk informasi gelombang berikutnya.",
+    "syaratBerkasText": "Niat tulus menuntut ilmu agama dan siap mematuhi tata tertib Pondok Pesantren Salaf Al Maliki.\nMenyerahkan fotokopi Kartu Keluarga (KK) dan Akta Kelahiran masing-masing 2 lembar saat daftar ulang.\nMenyerahkan fotokopi KTP Orang Tua / Wali Santri serta pas foto terbaru ukuran 3×4 (4 lembar).\nDiantar langsung oleh Orang Tua / Wali Santri pada saat kedatangan dan ikrar penyerahan santri.\nMenyelesaikan pengisian formulir pendaftaran online dan konfirmasi kepada Panitia PSB.",
+    "jadwalTesText": "Pendaftaran Online | Setiap Hari (07:00 – 21:00 WIB) | Isi formulir biodata lengkap dan dapatkan Kartu Bukti Pendaftaran 3D secara langsung.\nKonfirmasi Panitia WA | Maks. 1×24 Jam setelah daftar | Kirimkan bukti pendaftaran ke WhatsApp Panitia PSB untuk verifikasi jadwal kehadiran.\nUjian Penempatan Kelas | Gelombang I: 10–30 Syawal · Gelombang II: 1–20 Dzulqa’dah | Tes baca Al-Qur’an, dasar kitab, dan wawancara bersama tim penguji Madrasah Diniyah.\nDaftar Ulang & Mukim | Awal Tahun Ajaran Baru | Penyerahan berkas fisik, penempatan kamar asrama, dan orientasi santri baru.",
+    "materiUjianText": "Baca Al-Qur’an & Tajwid | Kelancaran membaca Al-Qur’an bin-nadzor, makharijul huruf, serta pemahaman hukum tajwid dasar.\nDasar Fiqih Ibadah | Pemahaman praktis tata cara thaharah (wudhu & mandi wajib), bacaan dan gerakan sholat fardhu.\nKemampuan Kitab & Bahasa Arab | Khusus pendaftar kelas lanjutan (2 TSW s/d 3 ALY): tes membaca teks gundul dan pemahaman Nahwu-Shorof.\nWawancara Adab & Kesiapan Mukim | Penilaian motivasi belajar, kesiapan tinggal di asrama, dan kesepakatan wali santri.",
+    "pengurusUrl": "https://pengurus.almaliki-pekalongan.id",
+    "simMadrasahUrl": "https://simad.almaliki-pekalongan.id",
+    "latarBelakang": {
+      "judul": "Latar Belakang Berdirinya Pondok Pesantren Salaf Al Maliki",
+      "fotoUrl": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+      "paragraf": "Lahirnya Pondok Pesantren Salaf Al Maliki di Kelurahan Jenggot, Pekalongan Selatan, berangkat dari keprihatinan sekaligus harapan luhur untuk menyediakan wadah pendidikan tafaqquh fid-din yang tetap menjaga kemurnian tradisi salaf di tengah perubahan zaman.\n\nMasyarakat Pekalongan dikenal memiliki tradisi keislaman yang kuat, namun tantangan globalisasi dan kesibukan pendidikan modern menuntut hadirnya lembaga asrama yang mampu menyeimbangkan kedalaman kajian kitab kuning, pembinaan akhlak harian, serta akses pendidikan kesetaraan resmi.\n\nBerbekal doa para masyayikh dan dukungan masyarakat sekitar, Pondok Pesantren Salaf Al Maliki hadir menyatukan sistem Madrasah Diniyah berjenjang, Lajnah Bahtsul Masail, program tahsin Murotilil Qur’an, hingga PKBM Kejar Paket sehingga santri tumbuh berilmu amaliyah dan berakhlak mulia."
+    },
+    "lbmContent": {
+      "judul": "Lajnah Bahtsul Masail (LBM) Pondok Pesantren Salaf Al Maliki",
+      "fotoUrl": "/src/assets/images/santri_bahtsul_masail_1796756216295.jpg",
+      "tujuan": "Melatih ketajaman nalar istinbath hukum syariat santri berdasarkan kitab-kitab fiqih dan ushul fiqih muktabarah Ahlussunnah wal Jamaah, sekaligus merespons persoalan keagamaan aktual di tengah masyarakat secara argumentatif dan beradab.",
+      "agenda": "Musyawarah Sughro Mingguan per jenjang Madrasah Diniyah (setiap malam Jumat)\nBahtsul Masail Kubro Antar-Kamar & Antar-Pondok Se-Kota Pekalongan (triwulanan)\nKajian Taqrib, Fathul Mu’in, Fathul Wahhab, dan Jam’ul Jawami’ bersama Dewan Mushohih\nPenerbitan Buletin Keputusan Hukum Islam Santri Al Maliki setiap semester",
+      "galeriItems": [
+        {
+          "url": "/src/assets/images/santri_bahtsul_masail_1796756216295.jpg",
+          "caption": "Forum Bahtsul Masail Kubro santri Aliyah membahas masalah fiqih kontemporer"
+        },
+        {
+          "url": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+          "caption": "Telaah ibarot kitab kuning muktabarah bersama dewan perumus dan mushohih"
+        }
+      ]
+    },
+    "madrasahTsanawiyah": {
+      "artikelProfil": "Tingkat Madrasah Diniyah Tsanawiyah di Pondok Pesantren Salaf Al Maliki merupakan jenjang menengah awal selama tiga tahun (Kelas 1, 2, dan 3 Tsanawiyah) yang dirancang khusus untuk membangun fondasi ilmu alat (Nahwu dan Shorof) serta penguasaan fiqih ibadah praktis.\n\nSantri dibimbing secara bertahap mulai dari pengenalan kaidah dasar dalam Jurumiyah dan Amtsilatut Tashrifiyah hingga mampu membaca dan menganalisis teks kitab kuning tanpa harakat pada tingkat 3 Tsanawiyah melalui kitab Fathul Qorib dan Alfiyah Ibnu Malik Juz 1.",
+      "fokusPembelajaran": "Penguasaan kosa kata Arab (mufrodat), tashrif lughawi dan isthilahi, serta i’rob kalimat dasar.\nHafalan nadhom wajib: Aqidatul Awam, Tuhfatul Athfal, Imrithi, dan 500 bait pertama Alfiyah Ibnu Malik.\nPraktik langsung ibadah harian (thaharah, sholat, adzan, dan tata krama majelis ilmu).",
+      "fotoUrl": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+      "kurikulum": [
+        {
+          "id": "tsw-1-1",
+          "kelas": "1 Tsanawiyah",
+          "mataPelajaran": "Nahwu Dasar",
+          "kitab": "Al-Ajurumiyah",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "tsw-1-2",
+          "kelas": "1 Tsanawiyah",
+          "mataPelajaran": "Shorof Dasar",
+          "kitab": "Amtsilatut Tashrifiyah",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "tsw-1-3",
+          "kelas": "1 Tsanawiyah",
+          "mataPelajaran": "Fiqih Ibadah",
+          "kitab": "Safinatun Najah",
+          "jamPerMinggu": "3 Jam"
+        },
+        {
+          "id": "tsw-1-4",
+          "kelas": "1 Tsanawiyah",
+          "mataPelajaran": "Tauhid & Tajwid",
+          "kitab": "Aqidatul Awam & Tuhfatul Athfal",
+          "jamPerMinggu": "3 Jam"
+        },
+        {
+          "id": "tsw-2-1",
+          "kelas": "2 Tsanawiyah",
+          "mataPelajaran": "Nahwu Menengah",
+          "kitab": "Nadhom Al-Imrithi",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "tsw-2-2",
+          "kelas": "2 Tsanawiyah",
+          "mataPelajaran": "Shorof Lanjutan",
+          "kitab": "Syarah Kailani & Maqshud",
+          "jamPerMinggu": "3 Jam"
+        },
+        {
+          "id": "tsw-2-3",
+          "kelas": "2 Tsanawiyah",
+          "mataPelajaran": "Fiqih Syafi’iyah",
+          "kitab": "Matan Taqrib (Fathul Qorib)",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "tsw-2-4",
+          "kelas": "2 Tsanawiyah",
+          "mataPelajaran": "Akhlak & Tauhid",
+          "kitab": "Ta’limul Muta’allim & Kifayatul Awam",
+          "jamPerMinggu": "3 Jam"
+        },
+        {
+          "id": "tsw-3-1",
+          "kelas": "3 Tsanawiyah",
+          "mataPelajaran": "Nahwu Lanjut",
+          "kitab": "Alfiyah Ibnu Malik (Juz 1)",
+          "jamPerMinggu": "5 Jam"
+        },
+        {
+          "id": "tsw-3-2",
+          "kelas": "3 Tsanawiyah",
+          "mataPelajaran": "Fiqih Muamalah Dasar",
+          "kitab": "Fathul Qorib Lanjut",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "tsw-3-3",
+          "kelas": "3 Tsanawiyah",
+          "mataPelajaran": "Hadits & Qowaid",
+          "kitab": "Arbain Nawawi & Qowaidul I’lal",
+          "jamPerMinggu": "3 Jam"
+        }
+      ]
+    },
+    "madrasahAliyah": {
+      "artikelProfil": "Tingkat Madrasah Diniyah Aliyah (Kelas 1, 2, dan 3 Aliyah) merupakan jenjang pendalaman keilmuan tingkat tinggi bagi santri Pondok Pesantren Salaf Al Maliki. Pada jenjang ini, santri tidak hanya mempelajari isi kitab kuning, tetapi juga mendalami kaidah Ushul Fiqih, Ilmu Balaghah, Musthalah Hadits, serta Tafsir Al-Qur’an.\n\nLulusan tingkat Aliyah dipersiapkan menjadi kader ulama, ustadz madrasah, dan penggerak Bahtsul Masail yang mampu menelaah referensi kitab klasik lintas bab secara mandiri.",
+      "fokusPembelajaran": "Penyempurnaan 1002 bait Alfiyah Ibnu Malik dan penerapan ilmu Balaghah (Ma’ani, Bayan, Badi’).\nKajian mendalam fiqih perbandingan dan istinbath hukum melalui Fathul Mu’in, Fathul Wahhab, dan Jam’ul Jawami’.\nPenguatan mental dakwah, praktik mengajar (Amaliyah Tadris), serta pengabdian masyarakat.",
+      "fotoUrl": "/src/assets/images/santri_bahtsul_masail_1796756216295.jpg",
+      "kurikulum": [
+        {
+          "id": "aly-1-1",
+          "kelas": "1 Aliyah",
+          "mataPelajaran": "Nahwu Penyempurnaan",
+          "kitab": "Alfiyah Ibnu Malik (Juz 2)",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-1-2",
+          "kelas": "1 Aliyah",
+          "mataPelajaran": "Fiqih Lanjutan",
+          "kitab": "Fathul Mu’in (Juz 1)",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-1-3",
+          "kelas": "1 Aliyah",
+          "mataPelajaran": "Balaghah & Tafsir",
+          "kitab": "Jauharul Maknun & Tafsir Jalalain",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-2-1",
+          "kelas": "2 Aliyah",
+          "mataPelajaran": "Ushul Fiqih",
+          "kitab": "Lathaiful Isyarat & Waraqat",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-2-2",
+          "kelas": "2 Aliyah",
+          "mataPelajaran": "Fiqih Muqaran",
+          "kitab": "Fathul Mu’in (Juz 2) & Kifayatul Akhyar",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-2-3",
+          "kelas": "2 Aliyah",
+          "mataPelajaran": "Hadits & Musthalah",
+          "kitab": "Bulughul Maram & Al-Baiquniyah",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-3-1",
+          "kelas": "3 Aliyah",
+          "mataPelajaran": "Ushul Fiqih Tinggi",
+          "kitab": "Jam’ul Jawami’",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-3-2",
+          "kelas": "3 Aliyah",
+          "mataPelajaran": "Fiqih Tinggi",
+          "kitab": "Fathul Wahhab",
+          "jamPerMinggu": "4 Jam"
+        },
+        {
+          "id": "aly-3-3",
+          "kelas": "3 Aliyah",
+          "mataPelajaran": "Tasawuf, Faroidh & Khidmah",
+          "kitab": "Ihya Ulumuddin & Rahbiyah (Faroidh)",
+          "jamPerMinggu": "4 Jam"
+        }
+      ]
+    },
+    "pkbmContent": {
+      "tujuan": "Menyelenggarakan pendidikan kesetaraan resmi berijazah negara (Paket A setara SD, Paket B setara SMP, dan Paket C setara SMA) bagi santri mukim sehingga santri dapat fokus mengaji ilmu salafiyah tanpa tertinggal hak pendidikan formalnya.",
+      "jadwalBelajar": "Senin – Kamis (08:00 – 11:30 WIB): Pembelajaran Tatap Muka Kelas Paket B & Paket C\nJumat (08:00 – 10:30 WIB): Praktikum Literasi Digital, Kewirausahaan & Pembinaan Karya Tulis\nSabtu (08:30 – 11:00 WIB): Evaluasi Modul Mandiri, Latihan Soal & Pendampingan Tutor",
+      "daftarPelajaran": "Pendidikan Agama Islam & Budi Pekerti\nPendidikan Pancasila & Kewarganegaraan (PPKn)\nBahasa Indonesia & Literasi Akademik\nMatematika Terapan & Logika\nBahasa Inggris\nIlmu Pengetahuan Alam (IPA) & Ilmu Pengetahuan Sosial (IPS)\nTeknologi Informasi, Desain Grafis & Keterampilan Kemandirian",
+      "galeriItems": [
+        {
+          "url": "/src/assets/images/pkbm_kejar_paket_class_1796756217296.jpg",
+          "caption": "Kegiatan belajar tatap muka santri PKBM Kejar Paket B & C bersama tutor pembimbing"
+        },
+        {
+          "url": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+          "caption": "Integrasi literasi akademik PKBM dengan pembelajaran klasikal di gedung madrasah"
+        },
+        {
+          "url": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+          "caption": "Suasana lingkungan asri kompleks belajar santri Pondok Pesantren Salaf Al Maliki"
+        }
+      ]
+    },
+    "murotilContent": {
+      "tujuan": "Membentuk generasi santri yang mampu membaca Al-Qur’an secara tartil, fasih makharijul huruf, tepat kaidah tajwid, berirama murottal yang tenang, serta menjaga adab sebagai Ahlul Qur’an.",
+      "metodeProgram": "Talaqqi & Musyafahah langsung di hadapan ustadz bersanad setiap bakda Maghrib dan Subuh.\nPemetaan tingkat bacaan mulai dari Yanbu’a / Jilid Tahsin dasar, Gharib Al-Qur’an, hingga Khataman Bin-Nadzor 30 Juz.\nUjian Tasmi’ berkala setiap akhir semester untuk mengukur kelancaran, kefashihan, dan ketahanan bacaan santri.",
+      "galeriItems": [
+        {
+          "url": "/src/assets/images/santri_quran_murotil_1796756215497.jpg",
+          "caption": "Halaqoh tahsin dan setoran Murotilil Qur’an santri bersama pembimbing di serambi masjid"
+        },
+        {
+          "url": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+          "caption": "Suasana khusyuk lantunan ayat suci Al-Qur’an sebelum jamaah sholat fardhu"
+        },
+        {
+          "url": "/src/assets/images/santri_prestasi_award_1796756215963.jpg",
+          "caption": "Apresiasi santri berprestasi dalam Musabaqah Tilawatil & Murotilil Qur’an"
+        }
+      ]
+    },
+    "keasramaanContent": {
+      "tujuanOrganisasi": "Mewujudkan tata kehidupan asrama yang tertib, bersih, aman, dan berjiwa ukhuwah Islamiyah sehingga setiap kamar santri menjadi lingkungan terbaik untuk pembiasaan ibadah, disiplin belajar, dan kemandirian hidup.",
+      "kegiatanHarian": "03:30 WIB: Bangun pagi, Qiyamullail, dan persiapan sholat Subuh berjamaah\n05:30 WIB: Mufrodat Pagi & setoran kosa kata bahasa Arab per kamar\n06:30 WIB: Ro’an (kebersihan kamar & lingkungan asrama) serta persiapan mengaji/PKBM\n14:30 WIB: Mengikuti kegiatan Madrasah Diniyah sesuai kelas masing-masing\n17:30 WIB: Sholat Maghrib berjamaah, Murotilil Qur’an, dan sholat Isya berjamaah\n20:30 WIB: Takror malam, Muhadatsah, dan pengawasan jam istirahat oleh pengurus asrama",
+      "programUnggulan": [
+        {
+          "id": "prog-muhadatsah",
+          "judul": "Muhadatsah Bahasa Arab",
+          "waktu": "Setiap Selasa & Jumat Pagi",
+          "deskripsi": "Latihan percakapan aktif bahasa Arab berpasangan di halaman pesantren untuk melatih keberanian berbicara dan penguatan kaidah Nahwu terapan."
+        },
+        {
+          "id": "prog-mufrodat",
+          "judul": "Mufrodat Pagi",
+          "waktu": "Setiap Pagi Bakda Subuh",
+          "deskripsi": "Pemberian dan setoran hafalan kosa kata bahasa Arab pilihan beserta contoh penggunaannya sebelum santri memulai aktivitas harian."
+        },
+        {
+          "id": "prog-jamaah",
+          "judul": "Sholat Berjamaah 5 Waktu",
+          "waktu": "Subuh, Dzuhur, Ashar, Maghrib, Isya",
+          "deskripsi": "Pembiasaan disiplin hadir di masjid sebelum iqomah disertai wirid, doa bersama, dan absensi jamaah yang dipantau langsung oleh pengurus asrama."
+        }
+      ],
+      "galeriItems": [
+        {
+          "url": "/src/assets/images/asrama_muhadatsah_pagi_1796756217299.jpg",
+          "caption": "Program unggulan Muhadatsah Bahasa Arab pagi hari di halaman asrama pesantren"
+        },
+        {
+          "url": "/src/assets/images/santri_quran_murotil_1796756215497.jpg",
+          "caption": "Pembiasaan sholat berjamaah lima waktu dan tadarus bersama di mushola pondok"
+        },
+        {
+          "url": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+          "caption": "Lingkungan asrama yang bersih, tertib, dan kondusif bagi kenyamanan santri mukim"
+        }
+      ]
+    },
+    "beritaItems": [
+      {
+        "id": "berita-1",
+        "judul": "Haflah Akhirussanah & Khotmil Kitab Kuning Madrasah Diniyah Al Maliki",
+        "tanggal": "18 Mei 2026",
+        "kategori": "Madrasah Diniyah",
+        "penulis": "Redaksi Media Al Maliki",
+        "cuplikan": "Ratusan wali santri menghadiri prosesi khataman Alfiyah Ibnu Malik, Imrithi, dan Fathul Qorib di halaman utama pondok.",
+        "isiLengkap": "Pondok Pesantren Salaf Al Maliki Pekalongan kembali menyelenggarakan Haflah Akhirussanah dan Khotmil Kitab Kuning sebagai puncak syukur atas selesainya tahun pelajaran Madrasah Diniyah dari tingkat 1 Tsanawiyah hingga 3 Aliyah.\n\nAcara diawali dengan pembacaan maulid dan lalaran nadhom Imrithi serta Alfiyah Ibnu Malik oleh para santri khatimin di hadapan Pengasuh Romo KH. M. Saifuddin Amirin, dewan asatidz, dan para wali santri yang hadir memadati serambi pondok.\n\nDalam mauidhoh hasanahnya, Pengasuh berpesan agar ilmu kitab kuning yang telah dipelajari tidak berhenti di bangku madrasah, melainkan menjadi penerang akhlak dan khidmah santri ketika kembali ke tengah masyarakat.",
+        "fotoUrl": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+        "tampilDiSlider": true
+      },
+      {
+        "id": "berita-2",
+        "judul": "Delegasi Lajnah Bahtsul Masail Al Maliki Raih Peringkat Utama Zona Pantura",
+        "tanggal": "12 Mei 2026",
+        "kategori": "Prestasi & LBM",
+        "penulis": "Tim LBM Al Maliki",
+        "cuplikan": "Tim musyawirin Aliyah berhasil mempresentasikan rumusan hukum fiqih transaksi digital menggunakan referensi kitab kuning muktabarah.",
+        "isiLengkap": "Delegasi Lajnah Bahtsul Masail (LBM) Pondok Pesantren Salaf Al Maliki Pekalongan menorehkan capaian membanggakan dalam forum Bahtsul Masail antar-pesantren se-Karesidenan Pekalongan.\n\nMembawakan kajian mengenai akad transaksi perdagangan elektronik modern, tim Al Maliki memaparkan ta’bir fiqih dari kitab Fathul Mu’in, I’anatuth Thalibin, dan Bujairimi alal Khatib secara runtut di hadapan dewan mushohih.\n\nKetua LBM Al Maliki menyampaikan bahwa keberhasilan ini merupakan buah dari tradisi musyawarah malam Jumat yang rutin digelar bersama para pembina asrama.",
+        "fotoUrl": "/src/assets/images/santri_bahtsul_masail_1796756216295.jpg",
+        "tampilDiSlider": true
+      },
+      {
+        "id": "berita-3",
+        "judul": "Pendaftaran Santri Baru (PSB) Tahun Ajaran 1447–1448 H Resmi Dibuka",
+        "tanggal": "04 Mei 2026",
+        "kategori": "Informasi PSB",
+        "penulis": "Panitia PSB Al Maliki",
+        "cuplikan": "Calon santri putra dan putri kini dapat mendaftar secara daring melalui portal resmi lengkap dengan Kartu Bukti Pendaftaran 3D.",
+        "isiLengkap": "Panitia Penerimaan Santri Baru (PSB) Pondok Pesantren Salaf Al Maliki Pekalongan resmi membuka pendaftaran santri baru untuk jenjang Madrasah Diniyah kelas Persiapan (I’dad), Tsanawiyah, hingga Aliyah.\n\nWali santri dapat mengisi formulir pendaftaran langsung pada menu Pendaftaran Online di portal resmi ini serta mengunduh atau mencetak bukti registrasi otomatis untuk dikonfirmasikan kepada panitia.\n\nGelombang pertama ujian penempatan kelas akan berfokus pada kelancaran membaca Al-Qur’an, dasar ibadah praktis, serta kesiapan mukim santri di lingkungan asrama.",
+        "fotoUrl": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+        "tampilDiSlider": true
+      },
+      {
+        "id": "berita-4",
+        "judul": "Ujian Tasmi’ 30 Juz & Sertifikasi Murotilil Qur’an Semester Genap",
+        "tanggal": "26 April 2026",
+        "kategori": "Murotilil Qur’an",
+        "penulis": "Badan Otonom Murotil",
+        "cuplikan": "Sebanyak 42 santri mengikuti ujian tasmi’ dan tashih makharijul huruf bersama dewan penguji bersanad.",
+        "isiLengkap": "Badan Otonom Murotilil Qur’an Pondok Pesantren Salaf Al Maliki menggelar ujian tasmi’ dan evaluasi tajwid bagi santri peserta program tahsin bakda Maghrib.\n\nSetiap peserta diuji ketepatan makhraj, sifat huruf, waqof ibtida’, serta konsistensi irama tartil di hadapan dewan asatidz pengampu.\n\nProgram ini diharapkan terus melahirkan santri yang beradab bersama Al-Qur’an dan siap menjadi imam serta pengajar ngaji di daerah asalnya kelak.",
+        "fotoUrl": "/src/assets/images/santri_quran_murotil_1796756215497.jpg",
+        "tampilDiSlider": true
+      },
+      {
+        "id": "berita-5",
+        "judul": "Pelaksanaan Asesmen Akhir Santri PKBM Kejar Paket B dan Paket C",
+        "tanggal": "19 April 2026",
+        "kategori": "PKBM Kejar Paket",
+        "penulis": "Pengelola PKBM Al Maliki",
+        "cuplikan": "Santri mukim mengikuti ujian kesetaraan pendidikan formal dengan tertib tanpa mengganggu jadwal mengaji kitab kuning.",
+        "isiLengkap": "Pusat Kegiatan Belajar Masyarakat (PKBM) Pondok Pesantren Salaf Al Maliki Pekalongan melaksanakan asesmen pendidikan kesetaraan Paket B (setara SMP) dan Paket C (setara SMA).\n\nJadwal belajar PKBM yang disusun selaras di pagi hari memungkinkan seluruh santri mengikuti pembelajaran matematika, bahasa Indonesia, bahasa Inggris, dan IPA/IPS dengan fokus penuh.\n\nKeberadaan PKBM memastikan santri tetap memperoleh ijazah formal yang diakui negara untuk melanjutkan ke jenjang perguruan tinggi.",
+        "fotoUrl": "/src/assets/images/pkbm_kejar_paket_class_1796756217296.jpg",
+        "tampilDiSlider": false
+      },
+      {
+        "id": "berita-6",
+        "judul": "Pekan Muhadatsah & Mufrodat Bahasa Arab Pagi Tingkatkan Kepercayaan Diri Santri",
+        "tanggal": "11 April 2026",
+        "kategori": "Keasramaan",
+        "penulis": "Bidang Keasramaan",
+        "cuplikan": "Setiap Selasa dan Jumat pagi, halaman asrama diramaikan praktik percakapan bahasa Arab aktif antarkamar.",
+        "isiLengkap": "Bidang Keasramaan Pondok Pesantren Salaf Al Maliki terus menguatkan program unggulan Muhadatsah Bahasa Arab dan setoran Mufrodat Pagi.\n\nKegiatan yang dipandu langsung oleh pengurus asrama ini mengajak santri mempraktikkan kosa kata harian dalam dialog berpasangan sebelum memulai pelajaran pagi.\n\nSelain memperkaya perbendaharaan kata, pembiasaan ini sangat membantu santri saat membaca dan menerjemahkan kalimat dalam kitab kuning di kelas Madrasah Diniyah.",
+        "fotoUrl": "/src/assets/images/asrama_muhadatsah_pagi_1796756217299.jpg",
+        "tampilDiSlider": false
+      },
+      {
+        "id": "berita-7",
+        "judul": "Santri Al Maliki Raih Juara I Musabaqah Qiraatil Kutub Tingkat Kota Pekalongan",
+        "tanggal": "03 April 2026",
+        "kategori": "Prestasi Santri",
+        "penulis": "Redaksi Media Al Maliki",
+        "cuplikan": "Ananda Muhammad Haikal dari kelas 2 Aliyah unggul pada cabang Fiqih Kitab Fathul Mu’in menyisihkan puluhan peserta.",
+        "isiLengkap": "Prestasi gemilang kembali ditorehkan santri Pondok Pesantren Salaf Al Maliki dalam ajang Musabaqah Qiraatil Kutub (MQK) tingkat Kota Pekalongan.\n\nMuhammad Haikal, santri kelas 2 Aliyah, berhasil meraih Juara I cabang Fiqih setelah memukau dewan hakim dengan ketepatan membaca teks gundul, penjelasan i’rob, serta pemahaman makna kitab Fathul Mu’in.\n\nPrestasi ini menjadi motivasi besar bagi adik-adik kelas di tingkat Tsanawiyah untuk semakin tekun mengikuti sorogan dan takror kitab setiap malam.",
+        "fotoUrl": "/src/assets/images/santri_prestasi_award_1796756215963.jpg",
+        "tampilDiSlider": false
+      },
+      {
+        "id": "berita-8",
+        "judul": "Sosialisasi Sistem Informasi Madrasah & Portal Pengurus Terintegrasi",
+        "tanggal": "25 Maret 2026",
+        "kategori": "Digitalisasi Pondok",
+        "penulis": "Sekretariat Pondok",
+        "cuplikan": "Pengurus asrama dan wali kelas Madrasah Diniyah mengikuti pelatihan penggunaan portal akademik dan presensi berbasis web.",
+        "isiLengkap": "Dalam rangka mewujudkan tata kelola kepesantrenan yang tertib dan transparan, Pondok Pesantren Salaf Al Maliki mengadakan sosialisasi pemanfaatan Sistem Informasi Madrasah dan Dashboard Pengurus Pondok.\n\nMelalui sistem terpadu ini, catatan kehadiran sholat berjamaah, perkembangan nilai kitab kuning per semester, hingga surat perizinan santri tercatat lebih rapi.\n\nDigitalisasi ini tetap berjalan seiring dengan nilai-nilai ketawadhu’an dan adab salafiyah yang menjadi ruh utama pesantren.",
+        "fotoUrl": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg",
+        "tampilDiSlider": false
+      },
+      {
+        "id": "berita-9",
+        "judul": "Ro’an Akbar & Penataan Taman Asrama Menyambut Tahun Ajaran Baru",
+        "tanggal": "15 Maret 2026",
+        "kategori": "Keasramaan",
+        "penulis": "Pengurus Asrama Putra & Putri",
+        "cuplikan": "Seluruh santri bergotong royong membersihkan kompleks mushola, kamar tidur, dan halaman asrama.",
+        "isiLengkap": "Menyambut datangnya tahun ajaran baru dan kedatangan santri baru, seluruh santri Pondok Pesantren Salaf Al Maliki melaksanakan kegiatan Ro’an Akbar bersama jajaran pengurus asrama.\n\nRuang-ruang kelas Madrasah Diniyah, serambi masjid, tempat wudhu, serta kamar asrama ditata ulang agar bersih, sehat, dan nyaman digunakan untuk belajar.\n\nTradisi ro’an bukan sekadar kerja bakti kebersihan, melainkan latihan tanggung jawab, kebersamaan, dan kecintaan terhadap rumah ilmu.",
+        "fotoUrl": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",
+        "tampilDiSlider": false
+      }
+    ],
+    "prestasiItems": [
+      {
+        "id": "prestasi-1",
+        "namaSantri": "Muhammad Haikal",
+        "kelasJenjang": "2 Aliyah",
+        "judulPrestasi": "Juara I Musabaqah Qiraatil Kutub (MQK) Cabang Fiqih Tingkat Kota Pekalongan",
+        "tahun": "2026",
+        "fotoUrl": "/src/assets/images/santri_prestasi_award_1796756215963.jpg"
+      },
+      {
+        "id": "prestasi-2",
+        "namaSantri": "Ahmad Zidni Ilman",
+        "kelasJenjang": "3 Tsanawiyah",
+        "judulPrestasi": "Juara I Lomba Hafalan Nadhom Alfiyah Ibnu Malik 500 Bait Se-Eks Karesidenan",
+        "tahun": "2026",
+        "fotoUrl": "/src/assets/images/madrasah_kitab_study_1796700038089.jpg"
+      },
+      {
+        "id": "prestasi-3",
+        "namaSantri": "Siti Nur Aisyah",
+        "kelasJenjang": "1 Aliyah · Murotil",
+        "judulPrestasi": "Juara II Musabaqah Tilawatil & Murotilil Qur’an Pelajar Putri Jawa Tengah",
+        "tahun": "2026",
+        "fotoUrl": "/src/assets/images/santri_quran_murotil_1796756215497.jpg"
+      },
+      {
+        "id": "prestasi-4",
+        "namaSantri": "Tim LBM Al-Maliki",
+        "kelasJenjang": "3 Aliyah",
+        "judulPrestasi": "Juara I Bahtsul Masail Kubro Antar-Pesantren Zona Pantura Tengah",
+        "tahun": "2026",
+        "fotoUrl": "/src/assets/images/santri_bahtsul_masail_1796756216295.jpg"
+      }
+    ]
+  },
+  "pendaftar": []
+}
