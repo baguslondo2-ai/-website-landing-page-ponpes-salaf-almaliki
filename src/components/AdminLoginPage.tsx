@@ -125,7 +125,7 @@ export function AdminLoginPage({ onAuthenticated, onCancel }: AdminLoginPageProp
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-[#063A29]">
+            <h1 className="font-serif text-xl font-bold tracking-tight text-[#063A29]">
               Login Admin Portal
             </h1>
             <p className="text-xs text-slate-600">

@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --font-heading: "Bricolage Grotesque", "Fraunces", Georgia, serif;
+  --font-heading: "Playfair Display", Georgia, "Merriweather", serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, "Merriweather", serif;
+  --font-display: "Playfair Display", Georgia, "Merriweather", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -29,21 +30,33 @@
   }
 }
 
-/* Light Neumorphism 3D System (#E8EFEA) — 60 FPS, zero backdrop-blur, zero transition-all */
+/* Light Neumorphism 3D System (#E8EFEA) — Deep 3D Relief, 60 FPS, zero backdrop-blur, zero transition-all */
 .neu-card {
   background-color: #E8EFEA;
   color: #1e293b;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid #b8c7be;
+  box-shadow:
+    0 20px 38px -6px rgba(1, 18, 12, 0.58),
+    12px 12px 24px rgba(179, 194, 185, 0.25),
+    -6px -6px 16px rgba(255, 255, 255, 0.2),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.88),
+    inset -3px -3px 8px rgba(179, 194, 185, 0.45);
 }
 
 .neu-card-interactive {
   background-color: #E8EFEA;
   color: #1e293b;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid #b8c7be;
+  box-shadow:
+    0 20px 38px -6px rgba(1, 18, 12, 0.58),
+    12px 12px 24px rgba(179, 194, 185, 0.25),
+    -6px -6px 16px rgba(255, 255, 255, 0.2),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.88),
+    inset -3px -3px 8px rgba(179, 194, 185, 0.45);
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
@@ -62,10 +75,11 @@
 
 .neu-surface-raised {
   background-color: #E8EFEA;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid #b8c7be;
   box-shadow:
-    5px 5px 12px #c4d0c9,
-    -5px -5px 12px #ffffff;
+    12px 12px 24px #b3c2b9,
+    -10px -10px 20px #ffffff;
 }
 
 .neu-input {
@@ -91,8 +105,10 @@
     0 0 0 2px rgba(11, 93, 67, 0.4);
 }
 
-/* Tombol Neumorphism 3D Timbul (8pt Grid & Figma Elevation) */
+/* Tombol Neumorphism 3D Timbul (8pt Grid & Kilau Emas Metalik 60 FPS) */
 .btn-neu-3d {
+  position: relative;
+  overflow: hidden;
   background-color: #E8EFEA;
   color: #084B36;
   font-weight: 600;
@@ -105,8 +121,29 @@
   will-change: transform;
 }
 
+.btn-neu-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(245, 158, 11, 0.22) 38%,
+    rgba(254, 240, 138, 0.44) 50%,
+    rgba(217, 119, 6, 0.22) 62%,
+    transparent 82%
+  );
+  transform: translateX(-110%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
 .btn-neu-3d:not([data-motion-btn="true"]):hover {
   transform: translateY(-2px);
+}
+
+.btn-neu-3d:hover::after {
+  transform: translateX(110%);
 }
 
 .btn-neu-3d:not([data-motion-btn="true"]):active {
@@ -120,13 +157,13 @@
   transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Tombol Aksi Utama Hijau 3D Emerald + Efek Kilau 60 FPS */
+/* Tombol Aksi Utama Hijau 3D Emerald + Efek Kilau Emas Metalik 60 FPS */
 .btn-emerald-3d {
   position: relative;
   overflow: hidden;
   background-image: linear-gradient(180deg, #0E7454 0%, #084B36 100%);
   color: #ffffff;
-  border-top: 1px solid rgba(110, 231, 183, 0.5);
+  border-top: 1px solid rgba(254, 240, 138, 0.55);
   border-bottom: 3px solid #03261B;
   box-shadow: 0 6px 14px rgba(8, 75, 54, 0.3);
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
@@ -139,12 +176,14 @@
   inset: 0;
   background: linear-gradient(
     115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.18) 50%,
-    transparent 80%
+    transparent 18%,
+    rgba(245, 158, 11, 0.34) 38%,
+    rgba(254, 240, 138, 0.56) 50%,
+    rgba(217, 119, 6, 0.34) 62%,
+    transparent 82%
   );
   transform: translateX(-110%);
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
@@ -186,11 +225,73 @@
   transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Bingkai Foto Neumorphism 3D Timbul Dalam (Deep 3D Relief) */
+.neu-photo-frame {
+  background-color: #E8EFEA;
+  padding: 0.375rem;
+  border-radius: 1.125rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 3px solid #b8c7be;
+  box-shadow:
+    12px 12px 24px #b3c2b9,
+    -10px -10px 20px #ffffff;
+}
+
+/* Animated Border Beam Emas Metalik Ramping di Tepi Section & Kartu Saat Hover (60 FPS GPU Transform) */
+@keyframes gold-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.gold-beam-ring {
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.gold-beam-gradient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 72%,
+    #F59E0B 84%,
+    #FEF08A 92%,
+    #D97706 97%,
+    transparent 100%
+  );
+  animation: gold-beam-spin 3.8s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.group\/tilt:hover .gold-beam-gradient,
+.group\/tilt:focus-within .gold-beam-gradient,
+.group\/panel:hover .gold-beam-gradient,
+.group\/panel:focus-within .gold-beam-gradient {
+  animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .neu-card-interactive,
   .btn-neu-3d,
+  .btn-neu-3d::after,
   .btn-emerald-3d,
-  .btn-emerald-3d::after {
+  .btn-emerald-3d::after,
+  .gold-beam-gradient {
     transition: none;
     animation: none;
   }

@@ -1,5 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import { Check, Loader2, Pencil, Upload, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { FIGMA_SPRING } from './SlowMoCascade';
 
 interface InlinePhotoBadgeProps {
   currentUrl: string;
@@ -110,8 +112,12 @@ export function InlinePhotoBadge({
 
   return (
     <>
-      <button
+      <motion.button
         type="button"
+        data-motion-btn="true"
+        whileHover={{ y: -2, scale: 1.03 }}
+        whileTap={{ scale: 0.95 }}
+        transition={FIGMA_SPRING}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -121,7 +127,7 @@ export function InlinePhotoBadge({
         className={`btn-emerald-3d no-print absolute z-20 inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11px] font-semibold ${positionClass}`}
       >
         <span>{buttonLabel}</span>
-      </button>
+      </motion.button>
 
       {editing && (
         <div
@@ -202,13 +208,17 @@ interface InlineEditButtonProps {
 
 export function InlineEditButton({ onClick, label = 'Edit' }: InlineEditButtonProps) {
   return (
-    <button
+    <motion.button
       type="button"
+      data-motion-btn="true"
+      whileHover={{ y: -2, scale: 1.03 }}
+      whileTap={{ scale: 0.95 }}
+      transition={FIGMA_SPRING}
       onClick={onClick}
       className="btn-neu-3d no-print inline-flex items-center gap-1 rounded-xl px-2.5 py-1 text-[11px]"
     >
       <Pencil className="h-3 w-3 shrink-0" aria-hidden="true" />
       <span>{label}</span>
-    </button>
+    </motion.button>
   );
 }

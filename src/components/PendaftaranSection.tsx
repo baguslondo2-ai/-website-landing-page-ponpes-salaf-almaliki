@@ -30,7 +30,7 @@ import {
   insertPendaftarToSupabase,
   isSupabaseConfigured,
 } from '../lib/supabaseClient';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import type { PendaftarPayload, PendaftarRecord, PortalSettings } from '../types/portal';
 import { InlineEditButton } from './InlineEditorControls';
 import { LogoCrest } from './LogoCrest';
@@ -41,6 +41,7 @@ import {
   EmeraldSectionPanel,
   FIGMA_SPRING,
   LivePulseBadge,
+  SplitText,
 } from './SlowMoCascade';
 
 interface PendaftaranSectionProps {
@@ -367,78 +368,99 @@ export function PendaftaranSection({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <CascadeCard step={0}>
-        <header className="no-print flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
-                Penerimaan Santri Baru · {PESANTREN_INFO.tahunAjaran}
-              </p>
-              {settings.psbDibuka && (
-                <LivePulseBadge label="Pendaftaran Santri Baru Dibuka" variant="light" />
-              )}
-            </div>
-            <h1
-              className="font-display text-balance font-bold text-[#063A29]"
-              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
-            >
-              Pendaftaran Online, Materi Ujian & Informasi Seleksi
-            </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
-              Pelajari syarat pendaftaran, jadwal seleksi, dan materi ujian masuk sebelum mengisi formulir pendaftaran santri baru di bawah ini.
-            </p>
-          </div>
-
-          {/* Admin Quick Controls: Switch Formulir vs Data Pendaftar + Toggle PSB */}
-          {adminToken && (
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onSaveSettings({ psbDibuka: !settings.psbDibuka })}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold ${
-                  settings.psbDibuka ? 'btn-emerald-3d' : 'btn-neu-3d text-amber-800'
-                }`}
-              >
-                {settings.psbDibuka ? (
-                  <>
-                    <ToggleRight className="h-4 w-4" />
-                    <span>PSB: Dibuka</span>
-                  </>
-                ) : (
-                  <>
-                    <ToggleLeft className="h-4 w-4" />
-                    <span>PSB: Ditutup</span>
-                  </>
+      <EmeraldSectionPanel step={0} className="no-print">
+        <CascadeCard step={0}>
+          <header className="neu-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-8">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
+                  Penerimaan Santri Baru · {PESANTREN_INFO.tahunAjaran}
+                </p>
+                {settings.psbDibuka && (
+                  <LivePulseBadge label="Pendaftaran Santri Baru Dibuka" variant="light" />
                 )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setAdminViewMode((prev) => (prev === 'form' ? 'table' : 'form'))
-                }
-                className="btn-neu-3d inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-2 text-xs"
+              </div>
+              <h1
+                className="font-serif text-balance font-bold tracking-tight"
+                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
               >
-                <Database className="h-3.5 w-3.5 text-[#0B5D43]" />
-                <span>
-                  {adminViewMode === 'form'
-                    ? 'Lihat Data Pendaftar (psb_pendaftar)'
-                    : 'Kembali ke Formulir PSB'}
-                </span>
-              </button>
+                <SplitText
+                  text="Pendaftaran Online, Materi Ujian & Informasi Seleksi"
+                  variant="dark"
+                />
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                Pelajari syarat pendaftaran, jadwal seleksi, dan materi ujian masuk sebelum mengisi formulir pendaftaran santri baru di bawah ini.
+              </p>
             </div>
-          )}
-        </header>
-      </CascadeCard>
 
+            {/* Admin Quick Controls: Switch Formulir vs Data Pendaftar + Toggle PSB */}
+            {adminToken && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <motion.button
+                  type="button"
+                  data-motion-btn="true"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={FIGMA_SPRING}
+                  onClick={() => onSaveSettings({ psbDibuka: !settings.psbDibuka })}
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold ${
+                    settings.psbDibuka ? 'btn-emerald-3d' : 'btn-neu-3d text-amber-800'
+                  }`}
+                >
+                  {settings.psbDibuka ? (
+                    <>
+                      <ToggleRight className="h-4 w-4" />
+                      <span>PSB: Dibuka</span>
+                    </>
+                  ) : (
+                    <>
+                      <ToggleLeft className="h-4 w-4" />
+                      <span>PSB: Ditutup</span>
+                    </>
+                  )}
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  data-motion-btn="true"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={FIGMA_SPRING}
+                  onClick={() =>
+                    setAdminViewMode((prev) => (prev === 'form' ? 'table' : 'form'))
+                  }
+                  className="btn-neu-3d inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-2 text-xs"
+                >
+                  <Database className="h-3.5 w-3.5 text-[#0B5D43]" />
+                  <span>
+                    {adminViewMode === 'form'
+                      ? 'Lihat Data Pendaftar (psb_pendaftar)'
+                      : 'Kembali ke Formulir PSB'}
+                  </span>
+                </motion.button>
+              </div>
+            )}
+          </header>
+        </CascadeCard>
+      </EmeraldSectionPanel>
+
+      <AnimatePresence mode="wait">
       {/* Admin Data Pendaftar Online Table View */}
       {adminToken && adminViewMode === 'table' ? (
+        <motion.div
+          key="psb-admin-table"
+          initial={{ opacity: 0, y: 14, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.99 }}
+          transition={FIGMA_SPRING}
+        >
         <EmeraldSectionPanel step={1}>
           <CascadeCard step={0}>
             <div className="neu-card space-y-5 p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-3 border-b border-[#c4d0c9]/70 pb-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="font-display text-2xl font-bold text-[#063A29]">
+              <h2 className="font-serif text-2xl font-bold tracking-tight text-[#063A29]">
                 Data Pendaftar Online (psb_pendaftar)
               </h2>
               <p className="font-mono text-xs text-slate-600 tabular-nums">
@@ -458,24 +480,32 @@ export function PendaftaranSection({
                 />
               </div>
 
-              <button
+              <motion.button
                 type="button"
+                data-motion-btn="true"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={FIGMA_SPRING}
                 onClick={loadPendaftar}
                 disabled={loadingPendaftar}
                 className="btn-neu-3d inline-flex items-center gap-1.5 px-3 py-2 text-xs"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loadingPendaftar ? 'animate-spin' : ''}`} />
                 <span>Muat Ulang</span>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                data-motion-btn="true"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={FIGMA_SPRING}
                 onClick={handleExportWord}
                 className="btn-emerald-3d inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-bold"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 <span>Export Word (.doc)</span>
-              </button>
+              </motion.button>
             </div>
           </div>
 
@@ -550,8 +580,16 @@ export function PendaftaranSection({
             </div>
           </CascadeCard>
         </EmeraldSectionPanel>
+        </motion.div>
       ) : (
-        <>
+        <motion.div
+          key={submittedRecord ? 'psb-proof-view' : 'psb-form-view'}
+          initial={{ opacity: 0, y: 14, scale: 0.99 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.99 }}
+          transition={FIGMA_SPRING}
+          className="space-y-8 sm:space-y-12"
+        >
           {/* Kartu Informasi: Syarat, Alur & Jadwal + Inline Edit */}
           <EmeraldSectionPanel step={1} className="no-print">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -565,7 +603,7 @@ export function PendaftaranSection({
                       <ClipboardList className="h-5 w-5" aria-hidden="true" />
                     </div>
                   </AmbientFloat>
-                  <h2 className="font-display text-xl font-bold text-[#063A29] sm:text-2xl">
+                  <h2 className="font-serif text-xl font-bold tracking-tight text-[#063A29] sm:text-2xl">
                     Syarat Pendaftaran
                   </h2>
                 </div>
@@ -647,7 +685,7 @@ export function PendaftaranSection({
                       <CalendarClock className="h-5 w-5" aria-hidden="true" />
                     </div>
                   </AmbientFloat>
-                  <h2 className="font-display text-xl font-bold text-[#063A29] sm:text-2xl">
+                  <h2 className="font-serif text-xl font-bold tracking-tight text-[#063A29] sm:text-2xl">
                     Alur & Jadwal Seleksi
                   </h2>
                 </div>
@@ -672,7 +710,7 @@ export function PendaftaranSection({
                         <span className="font-mono text-xs font-bold text-[#0B5D43] tabular-nums">
                           TAHAP {step.tahap}
                         </span>
-                        <h3 className="font-display text-base font-bold text-[#063A29]">
+                        <h3 className="font-serif text-base font-bold tracking-tight text-[#063A29]">
                           {step.judul}
                         </h3>
                         {step.detail && (
@@ -746,7 +784,7 @@ export function PendaftaranSection({
                   </div>
                 </AmbientFloat>
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#063A29] sm:text-2xl">
+                  <h2 className="font-serif text-xl font-bold tracking-tight text-[#063A29] sm:text-2xl">
                     Materi Ujian Masuk & Penempatan Kelas
                   </h2>
                   <p className="text-xs text-slate-600">
@@ -774,7 +812,7 @@ export function PendaftaranSection({
                     <p className="font-mono text-xs font-bold text-[#0B5D43] tabular-nums">
                       0{idx + 1}.
                     </p>
-                    <h3 className="font-display mt-2 text-base font-bold text-[#063A29]">
+                    <h3 className="font-serif mt-2 text-base font-bold tracking-tight text-[#063A29]">
                       {materi.kategori}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-slate-700">
@@ -839,7 +877,7 @@ export function PendaftaranSection({
                   <Lock className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display text-2xl font-bold text-[#063A29]">
+                  <h2 className="font-serif text-2xl font-bold tracking-tight text-[#063A29]">
                     Pendaftaran Santri Baru Sedang Ditutup
                   </h2>
                   {adminToken && !editingCloseMsg && (
@@ -913,7 +951,7 @@ export function PendaftaranSection({
                   </p>
                   <h2
                     id="form-psb-heading"
-                    className="font-display mt-1 text-2xl font-bold text-[#063A29] sm:text-3xl"
+                    className="font-serif mt-1 text-2xl font-bold tracking-tight text-[#063A29] sm:text-3xl"
                   >
                     Formulir Pendaftaran Santri Baru
                   </h2>
@@ -1129,7 +1167,7 @@ export function PendaftaranSection({
                       </p>
                       <h2
                         id="bukti-heading"
-                        className="font-display text-xl font-bold text-[#063A29] sm:text-2xl"
+                        className="font-serif text-xl font-bold tracking-tight text-[#063A29] sm:text-2xl"
                       >
                         {PESANTREN_INFO.namaResmi}
                       </h2>
@@ -1279,8 +1317,9 @@ export function PendaftaranSection({
               </CascadeCard>
             </EmeraldSectionPanel>
           )}
-        </>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

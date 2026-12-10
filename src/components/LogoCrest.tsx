@@ -60,25 +60,27 @@ export function LogoCrest({
 
   return (
     <div
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-2xl px-3 py-1.5 ${
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-2xl border border-white/75 bg-[#E8EFEA] ${
         embossed
-          ? 'border border-white/80 bg-[#E8EFEA] shadow-[8px_8px_16px_#c4d0c9,-8px_-8px_16px_#ffffff]'
-          : 'border border-white/75 bg-[#E8EFEA] shadow-[4px_4px_10px_#c4d0c9,-4px_-4px_10px_#ffffff]'
+          ? 'p-2.5 shadow-[8px_8px_16px_#becac3,-8px_-8px_16px_#ffffff]'
+          : 'p-1.5 shadow-[6px_6px_14px_#becac3,-6px_-6px_14px_#ffffff]'
       }`}
     >
-      {!failed ? (
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onError={handleError}
-          className={`${sizeClass} shrink-0 object-contain`}
-        />
-      ) : (
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0E7454] to-[#084B36] text-white">
-          <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-        </div>
-      )}
+      <div className="overflow-hidden rounded-xl bg-[#E3EBE6]/65 p-1 shadow-inner">
+        {!failed ? (
+          <img
+            src={src}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            onError={handleError}
+            className={`${sizeClass} shrink-0 rounded-lg object-contain`}
+          />
+        ) : (
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#0E7454] to-[#084B36] text-white">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

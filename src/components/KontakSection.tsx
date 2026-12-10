@@ -12,7 +12,14 @@ import { motion } from 'motion/react';
 import { KONTAK_PANITIA, PESANTREN_INFO } from '../data/pesantrenData';
 import type { PortalSettings } from '../types/portal';
 import { InlineEditButton } from './InlineEditorControls';
-import { CascadeCard, EmeraldSectionPanel, FIGMA_SPRING } from './SlowMoCascade';
+import {
+  AmbientFloat,
+  CascadeCard,
+  EmeraldSectionPanel,
+  FIGMA_SPRING,
+  MagneticTiltCard,
+  SplitText,
+} from './SlowMoCascade';
 
 interface KontakSectionProps {
   settings: PortalSettings;
@@ -83,22 +90,24 @@ export function KontakSection({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <CascadeCard step={0}>
-        <header className="space-y-3">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
-            Pusat Informasi & Layanan Wali Santri
-          </p>
-          <h1
-            className="font-display text-balance font-bold text-[#063A29]"
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
-          >
-            Contact Person & Alamat Resmi Pondok
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
-            Silakan hubungi panitia penerimaan santri baru atau sekretariat Pondok Pesantren Salaf Al Maliki Pekalongan untuk konsultasi langsung.
-          </p>
-        </header>
-      </CascadeCard>
+      <EmeraldSectionPanel step={0}>
+        <CascadeCard step={0}>
+          <header className="neu-card space-y-3 p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
+              Pusat Informasi & Layanan Wali Santri
+            </p>
+            <h1
+              className="font-serif text-balance font-bold tracking-tight"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
+            >
+              <SplitText text="Contact Person & Alamat Resmi Pondok" variant="dark" />
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+              Silakan hubungi panitia penerimaan santri baru atau sekretariat Pondok Pesantren Salaf Al Maliki Pekalongan untuk konsultasi langsung.
+            </p>
+          </header>
+        </CascadeCard>
+      </EmeraldSectionPanel>
 
       {/* Kartu Alamat Resmi & Tombol Google Maps + Inline Edit */}
       <EmeraldSectionPanel step={1}>
@@ -116,7 +125,7 @@ export function KontakSection({
                     <p className="text-xs font-semibold tracking-wider uppercase text-[#0B5D43]">
                       Alamat Resmi Pesantren
                     </p>
-                    <h2 className="font-display text-xl font-bold text-[#063A29] sm:text-2xl">
+                    <h2 className="font-serif text-xl font-bold tracking-tight text-[#063A29] sm:text-2xl">
                       {PESANTREN_INFO.namaResmi}
                     </h2>
                   </div>
@@ -217,10 +226,14 @@ export function KontakSection({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-widest uppercase text-emerald-200">
-              Konsultasi & Verifikasi PSB
+              Konsultasi &amp; Verifikasi PSB
             </p>
-            <h2 id="wa-cards-heading" className="font-display mt-0.5 text-2xl font-bold text-white">
-              Layanan WhatsApp Resmi
+            <h2 id="wa-cards-heading" className="mt-0.5 font-serif text-2xl font-bold tracking-tight">
+              <SplitText
+                text="Layanan WhatsApp Resmi"
+                variant="light"
+                highlightWords={['WhatsApp', 'Resmi']}
+              />
             </h2>
           </div>
           {adminToken && !editingWa && (
@@ -304,21 +317,27 @@ export function KontakSection({
 
             return (
               <CascadeCard key={kontak.id} step={idx} className="h-full">
-                <article className="neu-card-interactive flex h-full flex-col justify-between gap-6 p-6">
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-semibold tracking-wider uppercase text-[#0B5D43]">
-                        {kontak.peran}
-                      </p>
-                      <h3 className="font-display mt-1 text-xl font-bold text-[#063A29]">
-                        {kontak.penanggungJawab}
-                      </h3>
+                <MagneticTiltCard className="h-full">
+                  <article
+                    data-magnetic="true"
+                    className="neu-card-interactive flex h-full flex-col justify-between gap-6 p-6"
+                  >
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold tracking-wider uppercase text-[#0B5D43]">
+                          {kontak.peran}
+                        </p>
+                        <h3 className="font-serif mt-1 text-xl font-bold tracking-tight text-[#063A29]">
+                          {kontak.penanggungJawab}
+                        </h3>
+                      </div>
+                      <AmbientFloat delay={idx * 0.5} duration={4.5}>
+                        <div className="neu-surface-inset flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#084B36]">
+                          <UserCheck className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                      </AmbientFloat>
                     </div>
-                    <div className="neu-surface-inset flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#084B36]">
-                      <UserCheck className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                  </div>
 
                   <p className="text-sm leading-relaxed text-slate-700">
                     {kontak.keterangan}
@@ -356,7 +375,8 @@ export function KontakSection({
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Hubungi via WhatsApp</span>
                 </motion.a>
-                </article>
+                  </article>
+                </MagneticTiltCard>
               </CascadeCard>
             );
           })}

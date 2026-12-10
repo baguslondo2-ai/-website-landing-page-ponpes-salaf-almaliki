@@ -27,6 +27,8 @@ import {
   EmeraldSectionPanel,
   FIGMA_SPRING,
   MagneticTiltCard,
+  ParallaxLayer,
+  SplitText,
 } from './SlowMoCascade';
 
 interface ProfilSectionProps {
@@ -130,40 +132,53 @@ export function ProfilSection({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <CascadeCard step={0}>
-        <header className="space-y-3">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
-            Profil Lembaga
-          </p>
-          <h1
-            className="font-display text-balance font-bold text-[#063A29]"
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
-          >
-            Mengenal Pondok Pesantren Salaf Al Maliki Pekalongan
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
-            Pusat pembinaan ilmu syariat, akhlak salafiyah, dan penguasaan kitab kuning berjenjang di bawah asuhan {settings.namaPengasuh}.
-          </p>
-        </header>
-      </CascadeCard>
+      <EmeraldSectionPanel step={0}>
+        <CascadeCard step={0}>
+          <header className="neu-card space-y-3 p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
+              Profil Lembaga
+            </p>
+            <h1
+              className="font-serif text-balance font-bold tracking-tight"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
+            >
+              <SplitText
+                text="Mengenal Pondok Pesantren Salaf Al Maliki Pekalongan"
+                variant="dark"
+              />
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+              Pusat pembinaan ilmu syariat, akhlak salafiyah, dan penguasaan kitab kuning berjenjang di bawah asuhan {settings.namaPengasuh}.
+            </p>
+          </header>
+        </CascadeCard>
+      </EmeraldSectionPanel>
 
       {/* Sejarah Pondok & Foto Profil Pondok */}
       <EmeraldSectionPanel step={1}>
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <CascadeCard step={0} className="lg:col-span-7">
-            <article className="neu-card flex h-full flex-col justify-between p-6 sm:p-8">
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <AmbientFloat delay={0} duration={4.5}>
-                  <div className="neu-surface-inset flex h-10 w-10 items-center justify-center rounded-xl text-[#084B36]">
-                    <BookMarked className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                </AmbientFloat>
-                <h2 className="font-display text-2xl font-bold text-[#063A29]">
-                  {SEJARAH_PONDOK.judul}
-                </h2>
-              </div>
+            <MagneticTiltCard
+              className="h-full"
+              radiusClass="rounded-2xl"
+              maxAngle={3}
+              scale={1.008}
+              glareMaxOpacity={0.28}
+              disabled={editingSejarah}
+            >
+              <article className="neu-card flex h-full flex-col justify-between p-6 sm:p-8">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <AmbientFloat delay={0} duration={4.5}>
+                    <div className="neu-surface-inset flex h-10 w-10 items-center justify-center rounded-xl text-[#084B36]">
+                      <BookMarked className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                  </AmbientFloat>
+                  <h2 className="font-serif text-2xl font-bold tracking-tight">
+                    <SplitText text={SEJARAH_PONDOK.judul} variant="dark" />
+                  </h2>
+                </div>
               {adminToken && !editingSejarah && (
                 <InlineEditButton
                   onClick={() => {
@@ -216,48 +231,59 @@ export function ProfilSection({
             <span>Lokasi: Jenggot, Kota Pekalongan</span>
           </div>
             </article>
+            </MagneticTiltCard>
           </CascadeCard>
 
           <CascadeCard step={1} className="lg:col-span-5">
-            <div className="neu-card group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden">
-              {!kitabImgFailed ? (
-                <img
-                  src={settings.fotoProfilUrl || KITAB_STUDY_PATH}
-                  alt="Kajian Kitab Kuning di Pondok Pesantren Salaf Al Maliki Pekalongan"
-                  referrerPolicy="no-referrer"
-                  onError={() => setKitabImgFailed(true)}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0B5D43] to-[#063A29]">
-                  <BookMarked className="h-16 w-16 text-white/30" aria-hidden="true" />
+            <ParallaxLayer offsetRange={[15, -15]} className="h-full">
+              <MagneticTiltCard
+                className="h-full"
+                radiusClass="rounded-2xl"
+                maxAngle={4}
+                scale={1.015}
+                glareMaxOpacity={0.28}
+              >
+                <div className="neu-card group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden">
+                  {!kitabImgFailed ? (
+                    <img
+                      src={settings.fotoProfilUrl || KITAB_STUDY_PATH}
+                      alt="Kajian Kitab Kuning di Pondok Pesantren Salaf Al Maliki Pekalongan"
+                      referrerPolicy="no-referrer"
+                      onError={() => setKitabImgFailed(true)}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0B5D43] to-[#063A29]">
+                      <BookMarked className="h-16 w-16 text-white/30" aria-hidden="true" />
+                    </div>
+                  )}
+
+                  <InlinePhotoBadge
+                    currentUrl={settings.fotoProfilUrl}
+                    label="Foto Profil Pondok"
+                    adminToken={adminToken}
+                    positionClass="top-3 right-3"
+                    onSaveUrl={(url) => onSaveSettings({ fotoProfilUrl: url })}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#03261B]/95 via-[#063A29]/45 to-transparent"
+                  />
+                  <div className="relative z-10 space-y-1.5 p-6 text-white">
+                    <p className="text-xs font-semibold tracking-wider uppercase text-emerald-200">
+                      Manhaj Keilmuan
+                    </p>
+                    <p className="font-serif text-lg font-bold tracking-tight text-white">
+                      Kajian Kitab Kuning Bersanad
+                    </p>
+                    <p className="text-xs text-emerald-100">
+                      Sorogan, bandongan, dan musyawarah harian sebagai fondasi pemahaman teks klasik.
+                    </p>
+                  </div>
                 </div>
-              )}
-
-              <InlinePhotoBadge
-                currentUrl={settings.fotoProfilUrl}
-                label="Foto Profil Pondok"
-                adminToken={adminToken}
-                positionClass="top-3 right-3"
-                onSaveUrl={(url) => onSaveSettings({ fotoProfilUrl: url })}
-              />
-
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#03261B]/95 via-[#063A29]/45 to-transparent"
-              />
-              <div className="relative z-10 space-y-1.5 p-6 text-white">
-                <p className="text-xs font-semibold tracking-wider uppercase text-emerald-200">
-                  Manhaj Keilmuan
-                </p>
-                <p className="font-display text-lg font-semibold text-white">
-                  Kajian Kitab Kuning Bersanad
-                </p>
-                <p className="text-xs text-emerald-100">
-                  Sorogan, bandongan, dan musyawarah harian sebagai fondasi pemahaman teks klasik.
-                </p>
-              </div>
-            </div>
+              </MagneticTiltCard>
+            </ParallaxLayer>
           </CascadeCard>
         </div>
       </EmeraldSectionPanel>
@@ -265,6 +291,14 @@ export function ProfilSection({
       {/* Visi & Misi + Inline Edit */}
       <EmeraldSectionPanel step={2}>
         <CascadeCard step={0}>
+          <MagneticTiltCard
+            className="h-full"
+            radiusClass="rounded-2xl"
+            maxAngle={2.5}
+            scale={1.006}
+            glareMaxOpacity={0.28}
+            disabled={editingVisiMisi}
+          >
           <div className="neu-card p-6 sm:p-8">
         <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#c4d0c9]/70 pb-4">
           <div className="flex items-center gap-3">
@@ -273,8 +307,8 @@ export function ProfilSection({
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </div>
             </AmbientFloat>
-            <h2 className="font-display text-2xl font-bold text-[#063A29]">
-              Visi & Misi Pondok Pesantren
+            <h2 className="font-serif text-2xl font-bold tracking-tight">
+              <SplitText text="Visi & Misi Pondok Pesantren" variant="dark" />
             </h2>
           </div>
 
@@ -360,6 +394,7 @@ export function ProfilSection({
           </form>
         )}
           </div>
+          </MagneticTiltCard>
         </CascadeCard>
       </EmeraldSectionPanel>
 
@@ -377,8 +412,8 @@ export function ProfilSection({
                 Madrasah Diniyah Salafiyah
               </span>
             </div>
-            <h2 className="font-display text-2xl font-bold text-[#063A29] sm:text-3xl">
-              Jenjang Pendidikan (1 Tsanawiyah – 3 Aliyah)
+            <h2 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
+              <SplitText text="Jenjang Pendidikan (1 Tsanawiyah – 3 Aliyah)" variant="dark" />
             </h2>
           </div>
 
@@ -430,7 +465,7 @@ export function ProfilSection({
                 <p className="font-mono text-xs font-bold tracking-wider text-[#0B5D43] tabular-nums">
                   TINGKAT {activeJenjang.kode}
                 </p>
-                <h3 className="font-display text-2xl font-bold text-[#063A29]">
+                <h3 className="font-serif text-2xl font-bold tracking-tight text-[#063A29]">
                   {activeJenjang.nama}
                 </h3>
                 <p className="text-sm font-semibold text-[#084B36]">{activeJenjang.fokus}</p>
@@ -461,7 +496,7 @@ export function ProfilSection({
                   <span className="font-mono text-xs font-bold text-[#0B5D43] tabular-nums">
                     {item.kode}
                   </span>
-                  <h3 className="font-display text-lg font-bold text-[#063A29]">{item.nama}</h3>
+                  <h3 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">{item.nama}</h3>
                   <p className="text-xs font-semibold text-[#084B36]">{item.fokus}</p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-700">{item.kitab}</p>
                 </button>
@@ -482,8 +517,12 @@ export function ProfilSection({
                 <Camera className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold text-white">
-                  Galeri Fasilitas & Kegiatan Santri
+                <h2 className="font-serif text-2xl font-bold tracking-tight">
+                  <SplitText
+                    text="Galeri Fasilitas & Kegiatan Santri"
+                    variant="light"
+                    highlightWords={['Galeri', 'Fasilitas', 'Santri']}
+                  />
                 </h2>
                 <p className="text-xs text-emerald-100/90">
                   Dokumentasi lingkungan belajar dan kegiatan kepesantrenan Pondok Pesantren Salaf Al Maliki.
@@ -492,18 +531,22 @@ export function ProfilSection({
             </div>
 
             {adminToken && (
-              <button
+              <motion.button
                 type="button"
+                data-motion-btn="true"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={FIGMA_SPRING}
                 onClick={handleAddGaleriItem}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/80 bg-[#E8EFEA] px-3.5 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-amber-100/80 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)]"
               >
                 <Plus className="h-3.5 w-3.5 text-[#0B5D43]" />
                 <span>Tambah Foto Galeri</span>
-              </button>
+              </motion.button>
             )}
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {settings.galeriItems.map((item, idx) => (
               <CascadeCard key={`${item.url}-${idx}`} step={idx} className="h-full">
                 <MagneticTiltCard className="h-full" radiusClass="rounded-2xl">
@@ -511,24 +554,28 @@ export function ProfilSection({
                     data-magnetic="true"
                     className="neu-card-interactive group relative h-full overflow-hidden"
                   >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DCE5DF]">
-                  <img
-                    src={item.url}
-                    alt={item.caption}
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      e.currentTarget.src = GENERATED_LOGO_PATH;
-                    }}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div className="p-3 pb-0">
+                  <div className="neu-photo-frame relative aspect-[4/3] w-full">
+                    <div className="relative h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF]">
+                      <img
+                        src={item.url}
+                        alt={item.caption}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.src = GENERATED_LOGO_PATH;
+                        }}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
 
-                  <InlinePhotoBadge
-                    currentUrl={item.url}
-                    label={`Foto Galeri ${idx + 1}`}
-                    adminToken={adminToken}
-                    positionClass="top-2.5 right-2.5"
-                    onSaveUrl={(url) => handleUpdateGaleriPhoto(idx, url)}
-                  />
+                    <InlinePhotoBadge
+                      currentUrl={item.url}
+                      label={`Foto Galeri ${idx + 1}`}
+                      adminToken={adminToken}
+                      positionClass="top-3 right-3"
+                      onSaveUrl={(url) => handleUpdateGaleriPhoto(idx, url)}
+                    />
+                  </div>
                 </div>
 
                 <figcaption className="p-4">
@@ -603,8 +650,8 @@ export function ProfilSection({
                 </div>
               </AmbientFloat>
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#063A29]">
-                  Kegiatan Harian Santri
+                <h2 className="font-serif text-2xl font-bold tracking-tight">
+                  <SplitText text="Kegiatan Harian Santri" variant="dark" />
                 </h2>
                 <p className="text-xs text-slate-600">
                   Ritme pembiasaan ibadah, pengajian kitab kuning, dan belajar klasikal setiap hari.

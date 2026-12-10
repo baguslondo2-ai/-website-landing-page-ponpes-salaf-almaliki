@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { AdminLoginPage } from './components/AdminLoginPage';
 import { BerandaSection } from './components/BerandaSection';
 import { BeritaSection, NewsArticleReader } from './components/BeritaSection';
 import { InlinePhotoBadge } from './components/InlineEditorControls';
 import { KontakSection } from './components/KontakSection';
 import { LogoCrest } from './components/LogoCrest';
+import { type IntroStage, LuxurySplashLoader } from './components/LuxurySplashLoader';
 import { Navbar } from './components/Navbar';
 import { PendidikanSubPages } from './components/PendidikanSubPages';
 import { PendaftaranSection } from './components/PendaftaranSection';
 import { ProfilSection } from './components/ProfilSection';
 import { ProfilSubPages } from './components/ProfilSubPages';
-import { FIGMA_SPRING, ScrollProgressBar } from './components/SlowMoCascade';
+import { FIGMA_SPRING, GoldBatikIslamicPattern, ScrollProgressBar } from './components/SlowMoCascade';
 import {
   DEFAULT_PORTAL_SETTINGS,
   OFFICIAL_PONPES_LOGO_URL,
@@ -38,6 +39,9 @@ export default function App() {
   // RBAC state (token held strictly in React memory)
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+
+  // Koreografi 4 Tahap: 'loading' -> 'flying' -> 'expanding' -> 'ready'
+  const [introStage, setIntroStage] = useState<IntroStage>('loading');
 
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -234,37 +238,65 @@ export default function App() {
 
   const pageKey = activeArticle ? `article-${activeArticle.id}` : `tab-${activeTab}`;
 
+  const isWebsiteVisible = introStage === 'expanding' || introStage === 'ready';
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative flex min-h-screen flex-col bg-[#E8EFEA] text-slate-800">
-        <ScrollProgressBar />
+      <LayoutGroup>
+        <div className="relative flex min-h-screen flex-col bg-[#E8EFEA] text-slate-800">
+          <LuxurySplashLoader
+            logoUrl={settings.navbar_logo_url}
+            stage={introStage}
+            onAdvanceStage={setIntroStage}
+          />
 
-        <Navbar
-          activeTab={activeTab}
-          onSelectTab={handleSelectTab}
-          settings={settings}
-          isAdmin={Boolean(adminToken)}
-          adminToken={adminToken}
-          onSaveNavbarLogo={(url) => handleSaveSettings({ navbar_logo_url: url })}
-          onLogoutAdmin={handleLogoutAdmin}
-        />
+          {introStage === 'ready' && <ScrollProgressBar />}
 
-        <AnimatePresence mode="wait">
-          {activeTab === 'login' ? (
-            <motion.div
-              key="view-login"
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={FIGMA_SPRING}
-              className="flex flex-1 flex-col"
-            >
-              <AdminLoginPage
-                onAuthenticated={handleAuthenticated}
-                onCancel={() => handleSelectTab('beranda')}
-              />
-            </motion.div>
-          ) : (
+          <Navbar
+            activeTab={activeTab}
+            onSelectTab={handleSelectTab}
+            settings={settings}
+            isAdmin={Boolean(adminToken)}
+            adminToken={adminToken}
+            introStage={introStage}
+            onSaveNavbarLogo={(url) => handleSaveSettings({ navbar_logo_url: url })}
+            onLogoutAdmin={handleLogoutAdmin}
+          />
+
+          <motion.div
+            initial={{ clipPath: 'circle(0px at 50% 34px)', opacity: 0.4, scale: 0.98 }}
+            animate={
+              isWebsiteVisible
+                ? {
+                    clipPath: 'circle(160vmax at 50% 34px)',
+                    opacity: 1,
+                    scale: 1,
+                    transitionEnd: { clipPath: 'none' },
+                  }
+                : { clipPath: 'circle(0px at 50% 34px)', opacity: 0.4, scale: 0.98 }
+            }
+            transition={{
+              duration: 1.85,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="origin-top flex flex-1 flex-col will-change-[clip-path,transform,opacity]"
+          >
+            <AnimatePresence mode="wait">
+              {activeTab === 'login' ? (
+                <motion.div
+                  key="view-login"
+                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={FIGMA_SPRING}
+                  className="flex flex-1 flex-col"
+                >
+                  <AdminLoginPage
+                    onAuthenticated={handleAuthenticated}
+                    onCancel={() => handleSelectTab('beranda')}
+                  />
+                </motion.div>
+              ) : (
             <motion.div
               key="view-portal"
               initial={{ opacity: 0 }}
@@ -415,9 +447,14 @@ export default function App() {
                 </AnimatePresence>
               </main>
 
-              {/* Footer Hijau Emerald 3D (Seragam dengan Header) */}
-              <footer className="no-print border-t-[3px] border-emerald-200/55 border-b-[5px] border-[#021B13] bg-gradient-to-t from-[#053526] via-[#09523B] to-[#117D5A] text-white shadow-[0_-10px_25px_rgba(3,30,21,0.25)]">
-                <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-7 sm:px-6 md:flex-row md:items-center">
+              {/* Footer Hijau Emerald 3D dengan Ornamen Batik Emas Pekalongan & Geometris Islami */}
+              <footer className="no-print relative overflow-hidden border-t-2 border-t-amber-300/70 border-b-[7px] border-b-[#01100B] bg-gradient-to-br from-[#0F7A57] via-[#084B36] to-[#032218] text-white ring-1 ring-inset ring-amber-300/25 shadow-[inset_0_2px_12px_rgba(255,255,255,0.10),0_-20px_50px_rgba(2,20,14,0.55)]">
+                <GoldBatikIslamicPattern className="opacity-[0.14]" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.16),transparent_60%)]"
+                />
+                <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-7 sm:px-6 md:flex-row md:items-center">
                   <div className="flex items-center gap-3.5">
                     <div className="relative">
                       <LogoCrest
@@ -436,7 +473,7 @@ export default function App() {
                       />
                     </div>
                     <div className="space-y-0.5">
-                      <p className="font-display text-sm font-bold text-white sm:text-base">
+                      <p className="font-serif text-sm font-bold tracking-tight text-white sm:text-base">
                         {PESANTREN_INFO.namaResmi}
                       </p>
                       <p className="text-xs text-emerald-100/90">{settings.alamatLengkap}</p>
@@ -452,8 +489,10 @@ export default function App() {
               </footer>
             </motion.div>
           )}
-        </AnimatePresence>
-      </div>
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </LayoutGroup>
     </MotionConfig>
   );
 }

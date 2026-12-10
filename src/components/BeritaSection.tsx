@@ -2,17 +2,20 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
+  BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
+  Compass,
+  GraduationCap,
   Loader2,
   Newspaper,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { HERO_PESANTREN_PATH } from '../data/pesantrenData';
 import type { BeritaItem, PortalSettings } from '../types/portal';
 import { InlinePhotoBadge } from './InlineEditorControls';
@@ -22,6 +25,7 @@ import {
   EmeraldSectionPanel,
   FIGMA_SPRING,
   MagneticTiltCard,
+  SplitText,
 } from './SlowMoCascade';
 
 interface NewsCarouselBannerProps {
@@ -31,6 +35,9 @@ interface NewsCarouselBannerProps {
   sectionStep?: number;
 }
 
+const AUTOPLAY_INTERVAL_MS = 4500;
+const CAPSULE_ICONS = [BookOpen, Award, Sparkles, GraduationCap, Compass, Newspaper];
+
 export function NewsCarouselBanner({
   items,
   onOpenArticle,
@@ -39,7 +46,8 @@ export function NewsCarouselBanner({
 }: NewsCarouselBannerProps) {
   const sliderItems = useMemo(() => {
     const featured = items.filter((b) => b.tampilDiSlider);
-    return featured.length > 0 ? featured : items.slice(0, 4);
+    const list = featured.length > 0 ? featured : items.slice(0, 4);
+    return list.slice(0, 6);
   }, [items]);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -51,161 +59,156 @@ export function NewsCarouselBanner({
     if (sliderItems.length <= 1 || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % sliderItems.length);
-    }, 4000);
+    }, AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [sliderItems.length, isPaused]);
 
   if (sliderItems.length === 0) return null;
 
-  const currentSlide = sliderItems[safeIndex];
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + sliderItems.length) % sliderItems.length);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % sliderItems.length);
-  };
-
   return (
-    <EmeraldSectionPanel
-      step={sectionStep}
-      aria-label={headingLabel}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="space-y-5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <EmeraldSectionPanel step={sectionStep} aria-label={headingLabel} className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-semibold tracking-widest uppercase text-emerald-200">
             {headingLabel}
           </p>
-          <h2 className="font-display mt-0.5 text-xl font-bold text-white sm:text-2xl">
-            Sorotan Berita Pondok Pesantren
+          <h2 className="mt-0.5 font-serif text-xl font-bold tracking-tight sm:text-2xl">
+            <SplitText
+              text="Sorotan Berita Pondok Pesantren"
+              variant="light"
+              highlightWords={['Sorotan', 'Berita', 'Pondok']}
+            />
           </h2>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <motion.button
-            type="button"
-            whileHover={{ y: -2, scale: 1.04 }}
-            whileTap={{ scale: 0.94 }}
-            transition={FIGMA_SPRING}
-            onClick={handlePrev}
-            aria-label="Berita sebelumnya"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/80 bg-[#E8EFEA] text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)]"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </motion.button>
-          <motion.button
-            type="button"
-            whileHover={{ y: -2, scale: 1.04 }}
-            whileTap={{ scale: 0.94 }}
-            transition={FIGMA_SPRING}
-            onClick={handleNext}
-            aria-label="Berita berikutnya"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/80 bg-[#E8EFEA] text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)]"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </motion.button>
         </div>
       </div>
 
-      {/* Slide Card Bento Neumorphism Terang di atas Panel Hijau Emerald */}
+      {/* Wadah Neumorphism Lembut (#E8EFEA) dengan Garis Pahatan Tipis & Kalem */}
       <CascadeCard step={0}>
-        <div className="neu-card overflow-hidden p-4 sm:p-6">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide.id}
-              initial={{ opacity: 0, scale: 0.985 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.985 }}
-              transition={FIGMA_SPRING}
-              role="button"
-              tabIndex={0}
-              onClick={() => onOpenArticle(currentSlide.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onOpenArticle(currentSlide.id);
-                }
-              }}
-              className="neu-surface-raised group relative min-h-[280px] cursor-pointer overflow-hidden rounded-[1.25rem] sm:min-h-[340px] lg:min-h-[390px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
-            >
-              <img
-                src={currentSlide.fotoUrl || HERO_PESANTREN_PATH}
-                alt={currentSlide.judul}
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.src = HERO_PESANTREN_PATH;
-                }}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+          onTouchCancel={() => setIsPaused(false)}
+          className="rounded-[2.45rem] bg-[#E8EFEA] p-2.5 sm:p-4"
+        >
+          {/* Garis Bingkai Luar Tipis & Redup */}
+          <div className="rounded-[2.2rem] border border-[#cbd6cf] bg-[#E8EFEA] p-1.5 shadow-[4px_4px_10px_#c3cfc8,-3px_-3px_8px_#f0f5f2]">
+            {/* Garis Alur Lekukan Cekung Tipis */}
+            <div className="rounded-[1.95rem] border border-[#d2ddd6] bg-[#E4ECE7] p-1 shadow-[inset_2px_2px_5px_#c5d1ca,inset_-2px_-2px_5px_#eff4f1]">
+              {/* Deretan Expanding Flex Capsule Cards */}
+              <div className="flex h-[470px] flex-col gap-2.5 sm:h-[500px] md:h-[430px] md:flex-row md:gap-3 lg:h-[470px]">
+                {sliderItems.map((item, idx) => {
+                  const isActive = idx === safeIndex;
+                  const Icon = CAPSULE_ICONS[idx % CAPSULE_ICONS.length];
 
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#031F16]/95 via-[#053526]/55 to-transparent"
-              />
-
-              <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-6 text-white sm:min-h-[340px] sm:p-8 lg:min-h-[390px]">
-                <div className="max-w-3xl space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-200">
-                    <span>{currentSlide.kategori}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">{currentSlide.tanggal}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{currentSlide.penulis}</span>
-                  </div>
-
-                  <h3 className="font-display text-balance text-xl font-bold leading-snug text-white sm:text-2xl lg:text-3xl">
-                    {currentSlide.judul}
-                  </h3>
-
-                  <p className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-emerald-50/90 sm:text-sm">
-                    {currentSlide.cuplikan}
-                  </p>
-
-                  <span className="inline-flex items-center gap-1.5 pt-1 text-xs font-bold text-emerald-200 group-hover:text-white">
-                    <span>Baca Artikel Lengkap</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Titik Indikator Slider */}
-          {sliderItems.length > 1 && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-              <div className="flex items-center gap-2" role="tablist" aria-label="Pilih slide berita">
-                {sliderItems.map((slide, idx) => {
-                  const isCurrent = idx === safeIndex;
                   return (
                     <button
-                      key={slide.id}
+                      key={item.id}
                       type="button"
-                      role="tab"
-                      aria-selected={isCurrent}
-                      aria-label={`Lihat berita ${idx + 1}: ${slide.judul}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`h-2.5 rounded-full transition-colors duration-150 ${
-                        isCurrent
-                          ? 'w-7 bg-[#0B5D43]'
-                          : 'w-2.5 bg-[#c4d0c9] hover:bg-[#0B5D43]/60'
+                      onClick={() => {
+                        if (isActive) {
+                          onOpenArticle(item.id);
+                        } else {
+                          setActiveIndex(idx);
+                        }
+                      }}
+                      aria-expanded={isActive}
+                      aria-label={
+                        isActive
+                          ? `Baca artikel lengkap: ${item.judul}`
+                          : `Buka sorotan: ${item.judul}`
+                      }
+                      className={`group/cap relative overflow-hidden rounded-[2rem] text-left transition-[flex,width,height,border-radius] duration-500 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] will-change-[flex,width,height] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43] ${
+                        isActive
+                          ? 'min-h-0 flex-[7_1_3.5rem] cursor-pointer md:min-w-0 md:flex-[10_1_4rem]'
+                          : 'h-14 flex-[0_0_3.5rem] cursor-pointer md:h-auto md:w-16 md:flex-[0_0_4rem]'
                       }`}
-                    />
+                    >
+                      {/* Foto Berita Tajam */}
+                      <img
+                        src={item.fotoUrl || HERO_PESANTREN_PATH}
+                        alt={item.judul}
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.src = HERO_PESANTREN_PATH;
+                        }}
+                        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] ${
+                          isActive
+                            ? 'scale-100 group-hover/cap:scale-[1.03]'
+                            : 'scale-105 group-hover/cap:scale-110'
+                        }`}
+                      />
+
+                      {/* Gradasi Gelap Zamrud Lembut */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                          isActive
+                            ? 'bg-gradient-to-t from-[#031F16]/90 via-[#031F16]/30 to-transparent opacity-100'
+                            : 'bg-[#031F16]/40 opacity-100 group-hover/cap:bg-[#031F16]/25'
+                        }`}
+                      />
+
+                      {/* Lingkaran Ikon Kapsul Tidak Aktif: Tengah Bawah (Desktop) / Kiri + Judul Mini (Mobile) */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 flex items-center gap-3 px-3 transition-opacity duration-200 md:items-end md:justify-center md:px-0 md:pb-3.5 ${
+                          isActive ? 'opacity-0' : 'opacity-100 delay-150'
+                        }`}
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-200/80 bg-white text-[#084B36] shadow-md md:h-9 md:w-9">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="font-serif truncate text-xs font-bold text-white md:hidden">
+                          {item.judul}
+                        </span>
+                      </div>
+
+                      {/* Konten Lengkap Kartu Aktif (Pojok Kiri Bawah: Lingkaran Ikon + Judul Serif + Ringkasan + Tautan Baca) */}
+                      <div
+                        className={`absolute inset-x-0 bottom-0 z-10 flex items-end gap-3.5 p-4 transition-opacity duration-300 ease-out sm:gap-4 sm:p-6 md:p-7 ${
+                          isActive
+                            ? 'opacity-100 delay-200'
+                            : 'pointer-events-none opacity-0 delay-0'
+                        }`}
+                      >
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-200/85 bg-white text-[#084B36] shadow-md">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-amber-300 sm:text-[11px]">
+                            <span>{item.kategori}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono tabular-nums text-amber-200">
+                              {item.tanggal}
+                            </span>
+                          </div>
+
+                          <h3 className="font-serif line-clamp-2 text-xl font-bold leading-snug tracking-tight text-white sm:text-3xl">
+                            {item.judul}
+                          </h3>
+
+                          <p className="line-clamp-2 max-w-2xl text-xs leading-relaxed text-emerald-50/90 sm:text-sm">
+                            {item.cuplikan}
+                          </p>
+
+                          <span className="inline-flex items-center gap-1.5 pt-0.5 text-xs font-bold text-amber-300 transition-colors group-hover/cap:text-amber-200">
+                            <span>Baca Artikel Lengkap</span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cap:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </button>
                   );
                 })}
               </div>
-
-              <p className="font-mono text-xs text-slate-600 tabular-nums">
-                {safeIndex + 1} / {sliderItems.length}
-              </p>
             </div>
-          )}
+          </div>
         </div>
       </CascadeCard>
     </EmeraldSectionPanel>
@@ -265,10 +268,10 @@ export function NewsArticleReader({
                 </div>
 
                 <h1
-                  className="font-display text-balance font-bold text-[#063A29]"
+                  className="font-serif text-balance font-bold tracking-tight"
                   style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.65rem)', lineHeight: 1.18 }}
                 >
-                  {article.judul}
+                  <SplitText text={article.judul} variant="dark" />
                 </h1>
 
                 {article.cuplikan && (
@@ -278,16 +281,18 @@ export function NewsArticleReader({
                 )}
               </header>
 
-              <div className="neu-surface-raised aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#DCE5DF]">
-                <img
-                  src={article.fotoUrl || HERO_PESANTREN_PATH}
-                  alt={article.judul}
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.src = HERO_PESANTREN_PATH;
-                  }}
-                  className="h-full w-full object-cover"
-                />
+              <div className="neu-photo-frame aspect-[16/9] w-full">
+                <div className="h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF]">
+                  <img
+                    src={article.fotoUrl || HERO_PESANTREN_PATH}
+                    alt={article.judul}
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      e.currentTarget.src = HERO_PESANTREN_PATH;
+                    }}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
 
               <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base sm:leading-loose">
@@ -304,8 +309,12 @@ export function NewsArticleReader({
 
       {relatedArticles.length > 0 && (
         <EmeraldSectionPanel step={2} className="space-y-5">
-          <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-            Berita Pondok Lainnya
+          <h2 className="font-serif text-xl font-bold tracking-tight sm:text-2xl">
+            <SplitText
+              text="Berita Pondok Lainnya"
+              variant="light"
+              highlightWords={['Berita', 'Pondok']}
+            />
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {relatedArticles.slice(0, 3).map((item, idx) => (
@@ -317,16 +326,20 @@ export function NewsArticleReader({
                     onClick={() => onSelectArticle(item.id)}
                     className="neu-card-interactive group flex h-full w-full flex-col overflow-hidden text-left"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#DCE5DF]">
-                      <img
-                        src={item.fotoUrl || HERO_PESANTREN_PATH}
-                        alt={item.judul}
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          e.currentTarget.src = HERO_PESANTREN_PATH;
-                        }}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                    <div className="p-3 pb-0">
+                      <div className="neu-photo-frame aspect-[16/10] w-full">
+                        <div className="h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF]">
+                          <img
+                            src={item.fotoUrl || HERO_PESANTREN_PATH}
+                            alt={item.judul}
+                            referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              e.currentTarget.src = HERO_PESANTREN_PATH;
+                            }}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      </div>
                     </div>
                     <div className="space-y-2 p-5">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
@@ -334,7 +347,7 @@ export function NewsArticleReader({
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">{item.tanggal}</span>
                       </div>
-                      <h3 className="font-display line-clamp-2 text-base font-bold text-[#063A29]">
+                      <h3 className="font-serif line-clamp-2 text-base font-bold tracking-tight text-[#063A29]">
                         {item.judul}
                       </h3>
                     </div>
@@ -441,35 +454,41 @@ export function BeritaSection({
 
   return (
     <div className="space-y-8 sm:space-y-12">
-      <CascadeCard step={0}>
-        <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
-              Warta Pondok Pesantren
-            </p>
-            <h1
-              className="font-display text-balance font-bold text-[#063A29]"
-              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
-            >
-              Berita & Dokumentasi Kegiatan Santri
-            </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
-              Informasi terkini seputar kajian kitab kuning, prestasi santri, jadwal pendaftaran, dan kegiatan pendidikan di Pondok Pesantren Salaf Al Maliki Pekalongan.
-            </p>
-          </div>
+      <EmeraldSectionPanel step={0}>
+        <CascadeCard step={0}>
+          <header className="neu-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-8">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[#0B5D43]">
+                Warta Pondok Pesantren
+              </p>
+              <h1
+                className="font-serif text-balance font-bold tracking-tight"
+                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.75rem)', lineHeight: 1.15 }}
+              >
+                <SplitText text="Berita & Dokumentasi Kegiatan Santri" variant="dark" />
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                Informasi terkini seputar kajian kitab kuning, prestasi santri, jadwal pendaftaran, dan kegiatan pendidikan di Pondok Pesantren Salaf Al Maliki Pekalongan.
+              </p>
+            </div>
 
-          {adminToken && (
-            <button
-              type="button"
-              onClick={openNewForm}
-              className="btn-emerald-3d inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-xs font-bold"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Tambah Berita Baru</span>
-            </button>
-          )}
-        </header>
-      </CascadeCard>
+            {adminToken && (
+              <motion.button
+                type="button"
+                data-motion-btn="true"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={FIGMA_SPRING}
+                onClick={openNewForm}
+                className="btn-emerald-3d inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-xs font-bold"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                <span>Tambah Berita Baru</span>
+              </motion.button>
+            )}
+          </header>
+        </CascadeCard>
+      </EmeraldSectionPanel>
 
       {/* Form Editor Admin untuk Tambah / Edit Berita */}
       {adminToken && editingId && (
@@ -480,7 +499,7 @@ export function BeritaSection({
             <div className="flex items-center justify-between border-b border-[#c4d0c9]/70 pb-3">
               <div className="flex items-center gap-2">
                 <Newspaper className="h-4 w-4 text-[#0B5D43]" aria-hidden="true" />
-                <h2 className="font-display text-lg font-bold text-[#063A29]">
+                <h2 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">
                   {editingId === 'new' ? 'Tambah Berita Baru' : 'Edit Artikel Berita'}
                 </h2>
               </div>
@@ -632,9 +651,16 @@ export function BeritaSection({
             </p>
             <h2
               id="grid-berita-heading"
-              className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl"
+              className="mt-1 flex flex-wrap items-baseline gap-x-2 font-serif text-2xl font-bold tracking-tight sm:text-3xl"
             >
-              Semua Kabar Pondok (<AnimatedCounter value={beritaList.slice(0, 9).length} /> Berita)
+              <SplitText
+                text="Semua Kabar Pondok"
+                variant="light"
+                highlightWords={['Semua', 'Kabar']}
+              />
+              <span className="relative z-20 inline-block pb-1 text-emerald-100 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                (<AnimatedCounter value={beritaList.slice(0, 9).length} /> Berita)
+              </span>
             </h2>
           </div>
           {beritaList.length > 9 && (
@@ -652,30 +678,32 @@ export function BeritaSection({
                   data-magnetic="true"
                   className="neu-card-interactive group relative flex h-full flex-col justify-between overflow-hidden"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#DCE5DF]">
-                    <button
-                      type="button"
-                      onClick={() => onOpenArticle(item.id)}
-                      className="block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-[#0B5D43]"
-                    >
-                      <img
-                        src={item.fotoUrl || HERO_PESANTREN_PATH}
-                        alt={item.judul}
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          e.currentTarget.src = HERO_PESANTREN_PATH;
-                        }}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </button>
+                  <div className="p-3 pb-0">
+                    <div className="neu-photo-frame relative aspect-[16/10] w-full">
+                      <button
+                        type="button"
+                        onClick={() => onOpenArticle(item.id)}
+                        className="block h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF] text-left focus-visible:outline-2 focus-visible:outline-[#0B5D43]"
+                      >
+                        <img
+                          src={item.fotoUrl || HERO_PESANTREN_PATH}
+                          alt={item.judul}
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            e.currentTarget.src = HERO_PESANTREN_PATH;
+                          }}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </button>
 
-                    <InlinePhotoBadge
-                      currentUrl={item.fotoUrl}
-                      label={`Foto Berita`}
-                      adminToken={adminToken}
-                      positionClass="top-2.5 right-2.5"
-                      onSaveUrl={(url) => handleUpdatePhoto(item.id, url)}
-                    />
+                      <InlinePhotoBadge
+                        currentUrl={item.fotoUrl}
+                        label={`Foto Berita`}
+                        adminToken={adminToken}
+                        positionClass="top-3 right-3"
+                        onSaveUrl={(url) => handleUpdatePhoto(item.id, url)}
+                      />
+                    </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
@@ -691,7 +719,7 @@ export function BeritaSection({
                         onClick={() => onOpenArticle(item.id)}
                         className="text-left focus-visible:outline-2 focus-visible:outline-[#0B5D43]"
                       >
-                        <h3 className="font-display line-clamp-2 text-lg font-bold leading-snug text-[#063A29] hover:text-[#0B5D43]">
+                        <h3 className="font-serif line-clamp-2 text-lg font-bold leading-snug tracking-tight text-[#063A29] hover:text-[#0B5D43]">
                           {item.judul}
                         </h3>
                       </button>
@@ -702,17 +730,20 @@ export function BeritaSection({
                     </div>
 
                     <div className="flex items-center justify-between gap-2 border-t border-[#c4d0c9]/70 pt-3">
-                      <button
+                      <motion.button
                         type="button"
+                        whileHover={{ x: 2 }}
+                        whileTap={{ scale: 0.96 }}
+                        transition={FIGMA_SPRING}
                         onClick={() => onOpenArticle(item.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#084B36] transition-transform duration-150 hover:text-[#0B5D43] active:scale-95"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#084B36] hover:text-[#0B5D43]"
                       >
                         <span>Baca Selengkapnya</span>
                         <ArrowRight
                           className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
                           aria-hidden="true"
                         />
-                      </button>
+                      </motion.button>
 
                       {adminToken && (
                         <div className="flex items-center gap-1.5">

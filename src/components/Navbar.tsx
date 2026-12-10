@@ -5,6 +5,7 @@ import { OFFICIAL_NAVBAR_LOGO_URL } from '../data/pesantrenData';
 import type { MainTab, PortalSettings } from '../types/portal';
 import { InlinePhotoBadge } from './InlineEditorControls';
 import { LogoCrest } from './LogoCrest';
+import type { IntroStage } from './LuxurySplashLoader';
 import { FIGMA_SPRING } from './SlowMoCascade';
 
 interface NavbarProps {
@@ -13,6 +14,7 @@ interface NavbarProps {
   settings: PortalSettings;
   isAdmin: boolean;
   adminToken: string | null;
+  introStage?: IntroStage;
   onSaveNavbarLogo: (url: string) => Promise<void>;
   onLogoutAdmin: () => void;
 }
@@ -51,6 +53,7 @@ export function Navbar({
   settings,
   isAdmin,
   adminToken,
+  introStage = 'ready',
   onSaveNavbarLogo,
   onLogoutAdmin,
 }: NavbarProps) {
@@ -77,7 +80,9 @@ export function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isExpandedDesktop = !isScrolled || isHovered || openDropdown !== null;
+  const isSplashLoading = introStage === 'loading';
+  const isCompactLanding = introStage === 'loading' || introStage === 'flying';
+  const isExpandedDesktop = !isCompactLanding && (!isScrolled || isHovered || openDropdown !== null);
 
   const handleSelect = (tab: MainTab) => {
     onSelectTab(tab);
@@ -104,9 +109,13 @@ export function Navbar({
     }`;
 
   return (
-    <header className="no-print fixed top-3 left-1/2 z-50 flex w-max max-w-[94vw] -translate-x-1/2 flex-col items-center sm:top-4">
-      <div className="relative flex items-center gap-2">
-        {/* DESKTOP FLOATING PILL NAVBAR (>= 1024px / lg+): Slow-Mo Smooth Morphing + Figma layoutId */}
+    <header
+      className={`no-print fixed top-3 left-1/2 flex w-max max-w-[94vw] -translate-x-1/2 flex-col items-center overflow-visible transition-opacity duration-300 sm:top-4 ${
+        introStage !== 'ready' ? 'z-[9990]' : 'z-50'
+      } ${isSplashLoading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+    >
+      <div className="relative flex items-center gap-2 overflow-visible">
+        {/* DESKTOP FLOATING PILL NAVBAR (>= 1024px / lg+): Slow-Mo Smooth Morphing */}
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => {
@@ -114,10 +123,12 @@ export function Navbar({
             setOpenDropdown(null);
             setOpenSubmenu(null);
           }}
-          className={`hidden items-center rounded-full text-white transition-[max-width,width,height,padding,transform,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width,padding,transform] lg:flex ${
-            isExpandedDesktop
-              ? 'h-[46px] max-w-[94vw] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
-              : 'h-[46px] max-w-[230px] cursor-pointer overflow-hidden border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)] hover:scale-[1.01]'
+          className={`hidden items-center rounded-full text-white transition-[max-width,width,height,padding,transform,box-shadow] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width,padding,transform] lg:flex ${
+            isCompactLanding
+              ? 'h-[46px] w-fit max-w-[72px] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+              : isExpandedDesktop
+                ? 'h-[46px] max-w-[min(94vw,1240px)] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+                : 'h-[46px] max-w-[230px] cursor-pointer overflow-hidden border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)] hover:scale-[1.01]'
           }`}
         >
           {/* Logo Icon Navbar Independen (navbar_logo_url) */}
@@ -129,20 +140,22 @@ export function Navbar({
             onClick={() => handleSelect('beranda')}
             className="flex shrink-0 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <LogoCrest
-              logoUrl={settings.navbar_logo_url}
-              fallbackUrl={OFFICIAL_NAVBAR_LOGO_URL}
-              sizeClass="h-7 sm:h-8 w-auto shrink-0 object-contain"
-              variant="header"
-            />
-            {!isExpandedDesktop && (
-              <span className="font-display whitespace-nowrap text-xs font-bold tracking-tight text-white">
+            <span className={isCompactLanding ? 'opacity-0' : 'opacity-100'}>
+              <LogoCrest
+                logoUrl={settings.navbar_logo_url}
+                fallbackUrl={OFFICIAL_NAVBAR_LOGO_URL}
+                sizeClass="h-7 sm:h-8 w-auto shrink-0 object-contain"
+                variant="header"
+              />
+            </span>
+            {!isExpandedDesktop && !isCompactLanding && (
+              <span className="font-serif whitespace-nowrap text-xs font-bold tracking-tight text-white">
                 Al-Maliki
               </span>
             )}
           </motion.button>
 
-          {!isExpandedDesktop && (
+          {!isExpandedDesktop && !isCompactLanding && (
             <motion.button
               type="button"
               whileHover={{ scale: 1.06 }}
@@ -160,12 +173,21 @@ export function Navbar({
           <nav
             aria-label="Navigasi Utama Portal"
             aria-hidden={!isExpandedDesktop}
-            className={`flex items-center whitespace-nowrap transition-[opacity,transform,max-width] duration-500 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
+            className={`flex items-center whitespace-nowrap transition-[max-width,margin] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width] ${
               isExpandedDesktop
-                ? 'ml-2 max-w-[1320px] translate-x-0 gap-0.5 overflow-visible opacity-100 xl:ml-3 xl:gap-1'
-                : 'pointer-events-none ml-0 max-w-0 -translate-x-2 gap-0 overflow-hidden opacity-0'
+                ? `ml-2 max-w-[1320px] xl:ml-3 ${
+                    introStage === 'ready' ? 'overflow-visible' : 'overflow-hidden'
+                  }`
+                : 'pointer-events-none ml-0 max-w-0 overflow-hidden'
             }`}
           >
+            <div
+              className={`flex items-center gap-0.5 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] xl:gap-1 ${
+                isExpandedDesktop
+                  ? 'translate-x-0 opacity-100 delay-300'
+                  : '-translate-x-2 opacity-0 delay-0'
+              }`}
+            >
             {/* 1. Beranda */}
             <motion.button
               type="button"
@@ -571,6 +593,7 @@ export function Navbar({
                 <span className="relative z-10">Login Admin</span>
               </motion.button>
             )}
+            </div>
           </nav>
         </div>
 
@@ -582,28 +605,40 @@ export function Navbar({
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-          className={`flex items-center rounded-full text-white transition-[max-width,width,height,padding,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width,padding] lg:hidden ${
-            isScrolled && !mobileMenuOpen
-              ? 'h-[46px] max-w-[230px] gap-2.5 border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
-              : 'h-[46px] max-w-[94vw] gap-2.5 border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+          className={`flex items-center rounded-full text-white transition-[max-width,width,height,padding,box-shadow] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width,padding] lg:hidden ${
+            isCompactLanding
+              ? 'h-[46px] w-fit max-w-[72px] gap-0 overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+              : isScrolled && !mobileMenuOpen
+                ? 'h-[46px] max-w-[230px] gap-0 overflow-hidden border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+                : 'h-[46px] max-w-[94vw] gap-0 overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
           }`}
         >
-          <LogoCrest
-            logoUrl={settings.navbar_logo_url}
-            fallbackUrl={OFFICIAL_NAVBAR_LOGO_URL}
-            sizeClass="h-7 sm:h-8 w-auto shrink-0 object-contain"
-            variant="header"
-          />
-          <span className="font-display whitespace-nowrap text-xs font-bold tracking-tight text-white">
-            Al-Maliki
+          <span className={isCompactLanding ? 'opacity-0' : 'opacity-100'}>
+            <LogoCrest
+              logoUrl={settings.navbar_logo_url}
+              fallbackUrl={OFFICIAL_NAVBAR_LOGO_URL}
+              sizeClass="h-7 sm:h-8 w-auto shrink-0 object-contain"
+              variant="header"
+            />
           </span>
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
-            {mobileMenuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+          <span
+            className={`flex items-center gap-2.5 overflow-hidden transition-[max-width,opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isCompactLanding
+                ? 'max-w-0 -translate-x-1 opacity-0 delay-0'
+                : 'max-w-[180px] translate-x-0 opacity-100 delay-300'
+            }`}
+          >
+            <span className="ml-2.5 font-serif whitespace-nowrap text-xs font-bold tracking-tight text-white">
+              Al-Maliki
+            </span>
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
+              {mobileMenuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+            </span>
           </span>
         </motion.button>
 
         {/* Tombol Independen Edit Ikon Navbar Khusus Admin (Tidak mengubah logo Beranda) */}
-        {adminToken && (
+        {adminToken && !isCompactLanding && (
           <div className="relative h-8 w-24 shrink-0">
             <InlinePhotoBadge
               currentUrl={settings.navbar_logo_url}

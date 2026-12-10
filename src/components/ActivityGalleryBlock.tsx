@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Camera, Check, Loader2, Plus, Trash2, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { HERO_PESANTREN_PATH } from '../data/pesantrenData';
 import type { GaleriItem } from '../types/portal';
 import { InlineEditButton, InlinePhotoBadge } from './InlineEditorControls';
@@ -7,7 +8,9 @@ import {
   AmbientFloat,
   CascadeCard,
   EmeraldSectionPanel,
+  FIGMA_SPRING,
   MagneticTiltCard,
+  SplitText,
 } from './SlowMoCascade';
 
 interface ActivityGalleryBlockProps {
@@ -81,19 +84,27 @@ export function ActivityGalleryBlock({
             </div>
           </AmbientFloat>
           <div>
-            <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-              {title}
+            <h2 className="font-serif text-xl font-bold tracking-tight sm:text-2xl">
+              <SplitText
+                text={title}
+                variant="light"
+                highlightWords={['Galeri', 'Kegiatan', 'Santri']}
+              />
             </h2>
             <p className="text-xs text-emerald-100/90">{subtitle}</p>
           </div>
         </div>
 
         {adminToken && (
-          <button
+          <motion.button
             type="button"
+            data-motion-btn="true"
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
+            transition={FIGMA_SPRING}
             disabled={saving}
             onClick={handleAdd}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-white/80 bg-[#E8EFEA] px-3.5 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-amber-100/80 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)]"
           >
             {saving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B5D43]" />
@@ -101,7 +112,7 @@ export function ActivityGalleryBlock({
               <Plus className="h-3.5 w-3.5 text-[#0B5D43]" />
             )}
             <span>Tambah Foto Kegiatan</span>
-          </button>
+          </motion.button>
         )}
       </div>
 
@@ -110,7 +121,7 @@ export function ActivityGalleryBlock({
           Belum ada foto kegiatan yang ditambahkan pada galeri ini.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
             <CascadeCard key={`${item.url}-${idx}`} step={idx} className="h-full">
               <MagneticTiltCard className="h-full" radiusClass="rounded-2xl">
@@ -118,24 +129,28 @@ export function ActivityGalleryBlock({
                   data-magnetic="true"
                   className="neu-card-interactive group relative h-full overflow-hidden"
                 >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DCE5DF]">
-                <img
-                  src={item.url || defaultPhotoUrl}
-                  alt={item.caption}
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.src = defaultPhotoUrl;
-                  }}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+              <div className="p-3 pb-0">
+                <div className="neu-photo-frame relative aspect-[4/3] w-full">
+                  <div className="relative h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF]">
+                    <img
+                      src={item.url || defaultPhotoUrl}
+                      alt={item.caption}
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        e.currentTarget.src = defaultPhotoUrl;
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
-                <InlinePhotoBadge
-                  currentUrl={item.url}
-                  label={`Foto Kegiatan ${idx + 1}`}
-                  adminToken={adminToken}
-                  positionClass="top-2.5 right-2.5"
-                  onSaveUrl={(url) => handlePhotoChange(idx, url)}
-                />
+                  <InlinePhotoBadge
+                    currentUrl={item.url}
+                    label={`Foto Kegiatan ${idx + 1}`}
+                    adminToken={adminToken}
+                    positionClass="top-3 right-3"
+                    onSaveUrl={(url) => handlePhotoChange(idx, url)}
+                  />
+                </div>
               </div>
 
               <figcaption className="p-4">

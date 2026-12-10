@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Building2,
   Check,
   ClipboardCheck,
   Database,
@@ -34,6 +33,7 @@ import {
 import type { MainTab, PortalSettings, PrestasiItem } from '../types/portal';
 import { motion } from 'motion/react';
 import { NewsCarouselBanner } from './BeritaSection';
+import { DEFAULT_SPLINE_HERO_URL, HeroSplineScene } from './HeroSplineScene';
 import { InlineEditButton, InlinePhotoBadge } from './InlineEditorControls';
 import { LogoCrest } from './LogoCrest';
 import {
@@ -44,7 +44,10 @@ import {
   FIGMA_SPRING,
   LivePulseBadge,
   MagneticTiltCard,
+  ParallaxLayer,
+  SplitText,
 } from './SlowMoCascade';
+import { WelcomeLottieBadge } from './WelcomeLottieBadge';
 
 interface BerandaSectionProps {
   settings: PortalSettings;
@@ -99,7 +102,6 @@ export function BerandaSection({
   onOpenArticle,
   onSaveSettings,
 }: BerandaSectionProps) {
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [pengasuhImgFailed, setPengasuhImgFailed] = useState(false);
 
   // Inline editors
@@ -125,10 +127,6 @@ export function BerandaSection({
   const [draftFotoPrestasi, setDraftFotoPrestasi] = useState(PRESTASI_AWARD_PATH);
 
   const [savingBlock, setSavingBlock] = useState(false);
-
-  useEffect(() => {
-    setHeroImgFailed(false);
-  }, [settings.heroBannerUrl]);
 
   useEffect(() => {
     setPengasuhImgFailed(false);
@@ -265,7 +263,15 @@ export function BerandaSection({
         aria-label="Beranda Portal Resmi Pondok Pesantren Salaf Al Maliki"
       >
         <CascadeCard step={0}>
-          <div className="neu-card relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#F4F8F5] via-[#E8EFEA] to-[#DCE7E0] p-5 sm:p-8 lg:p-10">
+          <MagneticTiltCard
+            radiusClass="rounded-[1.5rem]"
+            maxAngle={2}
+            scale={1.005}
+            glareMaxOpacity={0.24}
+            disabled={editingHeroTitle || editingQuote}
+            showGoldBeam={false}
+          >
+            <div className="neu-card relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#F4F8F5] via-[#E8EFEA] to-[#DCE7E0] p-5 sm:p-8 lg:p-10">
           {/* Grid Bento Magazine 3-Bagian: Sisi Kiri Editorial | Sisi Tengah Panggung Visual | Sisi Kanan Teks Vertikal Garis Tepi */}
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.16fr)_minmax(0,1fr)_88px] lg:gap-7 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_98px]">
             {/* 1. SISI KIRI: Lencana Kecil + 2 Logo Terkunci + Tipografi Besar Kontras Tinggi + Subjudul + Pil Aksi */}
@@ -288,74 +294,90 @@ export function BerandaSection({
                   </span>
                 </div>
 
-                {/* 2 Div Logo Resmi Terkunci Berdampingan Simetris (Ambient Floating tidak seragam) */}
+                {/* 2 Div Logo Resmi Terkunci Berdampingan Simetris (Ambient Floating + Tilt Kilau Emas 60 FPS) */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {/* Div Logo 1: Pondok Pesantren Salaf Al-Maliki */}
-                  <AmbientFloat delay={0} duration={4.5}>
-                    <div className="neu-surface-raised relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5">
-                      <LogoCrest
-                        logoUrl={settings.logo_ponpes_url}
-                        fallbackUrl={OFFICIAL_PONPES_LOGO_URL}
-                        sizeClass="h-9 sm:h-10 w-auto object-contain"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-[#063A29]">
-                          Ponpes Salaf Al-Maliki
-                        </p>
-                        <p className="truncate text-[11px] text-slate-600">
-                          Lembaga Induk Pesantren
-                        </p>
+                  <AmbientFloat delay={0} duration={4.5} className="h-full">
+                    <MagneticTiltCard
+                      className="h-full"
+                      radiusClass="rounded-2xl"
+                      maxAngle={5}
+                      scale={1.02}
+                      glareMaxOpacity={0.28}
+                    >
+                      <div className="neu-surface-raised relative flex h-full items-center gap-3 rounded-2xl px-3.5 py-2.5">
+                        <LogoCrest
+                          logoUrl={settings.logo_ponpes_url}
+                          fallbackUrl={OFFICIAL_PONPES_LOGO_URL}
+                          sizeClass="h-9 sm:h-10 w-auto object-contain"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-serif truncate text-xs font-bold tracking-tight text-[#063A29]">
+                            Ponpes Salaf Al-Maliki
+                          </p>
+                          <p className="truncate text-[11px] text-slate-600">
+                            Lembaga Induk Pesantren
+                          </p>
+                        </div>
+                        <InlinePhotoBadge
+                          currentUrl={settings.logo_ponpes_url}
+                          label="Logo Pondok Pesantren"
+                          buttonLabel="📷 Ganti"
+                          adminToken={adminToken}
+                          positionClass="-top-2.5 right-2"
+                          popoverPlacement="left-down"
+                          onSaveUrl={(url) => onSaveSettings({ logo_ponpes_url: url })}
+                        />
                       </div>
-                      <InlinePhotoBadge
-                        currentUrl={settings.logo_ponpes_url}
-                        label="Logo Pondok Pesantren"
-                        buttonLabel="📷 Ganti"
-                        adminToken={adminToken}
-                        positionClass="-top-2.5 right-2"
-                        popoverPlacement="left-down"
-                        onSaveUrl={(url) => onSaveSettings({ logo_ponpes_url: url })}
-                      />
-                    </div>
+                    </MagneticTiltCard>
                   </AmbientFloat>
 
                   {/* Div Logo 2: Madrasah Diniyah & Badan Otonom */}
-                  <AmbientFloat delay={0.9} duration={4.8}>
-                    <div className="neu-surface-raised relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5">
-                      <LogoCrest
-                        logoUrl={settings.logo_banom_url}
-                        fallbackUrl={OFFICIAL_BANOM_LOGO_URL}
-                        sizeClass="h-9 sm:h-10 w-auto object-contain"
-                      />
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-[#063A29]">
-                          Madrasah &amp; Banom
-                        </p>
-                        <p className="truncate text-[11px] text-slate-600">
-                          Tsanawiyah · Aliyah · Banom
-                        </p>
+                  <AmbientFloat delay={0.9} duration={4.8} className="h-full">
+                    <MagneticTiltCard
+                      className="h-full"
+                      radiusClass="rounded-2xl"
+                      maxAngle={5}
+                      scale={1.02}
+                      glareMaxOpacity={0.28}
+                    >
+                      <div className="neu-surface-raised relative flex h-full items-center gap-3 rounded-2xl px-3.5 py-2.5">
+                        <LogoCrest
+                          logoUrl={settings.logo_banom_url}
+                          fallbackUrl={OFFICIAL_BANOM_LOGO_URL}
+                          sizeClass="h-9 sm:h-10 w-auto object-contain"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-serif truncate text-xs font-bold tracking-tight text-[#063A29]">
+                            Madrasah &amp; Banom
+                          </p>
+                          <p className="truncate text-[11px] text-slate-600">
+                            Tsanawiyah · Aliyah · Banom
+                          </p>
+                        </div>
+                        <InlinePhotoBadge
+                          currentUrl={settings.logo_banom_url}
+                          label="Logo Madrasah / Banom"
+                          buttonLabel="📷 Ganti"
+                          adminToken={adminToken}
+                          positionClass="-top-2.5 right-2"
+                          popoverPlacement="left-down"
+                          onSaveUrl={(url) => onSaveSettings({ logo_banom_url: url })}
+                        />
                       </div>
-                      <InlinePhotoBadge
-                        currentUrl={settings.logo_banom_url}
-                        label="Logo Madrasah / Banom"
-                        buttonLabel="📷 Ganti"
-                        adminToken={adminToken}
-                        positionClass="-top-2.5 right-2"
-                        popoverPlacement="left-down"
-                        onSaveUrl={(url) => onSaveSettings({ logo_banom_url: url })}
-                      />
-                    </div>
+                    </MagneticTiltCard>
                   </AmbientFloat>
                 </div>
 
-                {/* Judul Tipografi Besar Kontras Tinggi + Inline Edit */}
+                {/* Judul Tipografi Besar Kontras Tinggi + SplitText Anti-Transparan + Inline Edit */}
                 <div className="relative space-y-2.5">
                   {!editingHeroTitle ? (
                     <div className="flex items-start justify-between gap-3">
                       <h1
-                        className="font-display text-balance font-extrabold tracking-tight text-[#063A29]"
+                        className="font-serif text-balance font-bold tracking-tight"
                         style={{ fontSize: 'clamp(1.75rem, 3vw, 2.75rem)', lineHeight: 1.08 }}
                       >
-                        {settings.judulUtama}
+                        <SplitText text={settings.judulUtama} variant="dark" />
                       </h1>
                       {adminToken && (
                         <InlineEditButton
@@ -411,10 +433,19 @@ export function BerandaSection({
                   </p>
                 </div>
 
-                {/* Kutipan Ringkas Pengasuh + Foto + Inline Edit */}
+                {/* Kutipan Ringkas Pengasuh + Animasi Vektor Lottie Sambutan + Inline Edit */}
                 <figure className="neu-surface-inset relative rounded-2xl p-4">
-                  {adminToken && !editingQuote && (
-                    <div className="mb-1.5 flex justify-end">
+                  <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#c4d0c9]/60 pb-2">
+                    <div className="flex items-center gap-2.5">
+                      <WelcomeLottieBadge className="h-9 w-9 sm:h-10 sm:w-10" />
+                      <div>
+                        <p className="text-[11px] font-bold tracking-wider uppercase text-[#0B5D43]">
+                          Sambutan Selamat Datang
+                        </p>
+                        <p className="text-[11px] text-slate-600">Pesan Pengasuh Pesantren</p>
+                      </div>
+                    </div>
+                    {adminToken && !editingQuote && (
                       <InlineEditButton
                         onClick={() => {
                           setDraftSambutan(settings.sambutanPengasuh);
@@ -422,8 +453,8 @@ export function BerandaSection({
                           setEditingQuote(true);
                         }}
                       />
-                    </div>
-                  )}
+                    )}
+                  </div>
 
                   {!editingQuote ? (
                     <div className="flex items-start gap-3.5">
@@ -548,37 +579,22 @@ export function BerandaSection({
               </div>
             </div>
 
-            {/* 2. SISI TENGAH: Panggung Visual Utama (Foto Pondok / Karakter Santri 3D Editable Admin) */}
-            <div className="flex flex-col">
+            {/* 2. SISI TENGAH: Panggung Visual Utama (ParallaxLayer + Scene 3D Spline + Fallback Foto Pesantren) */}
+            <ParallaxLayer offsetRange={[15, -15]} className="flex flex-col">
               <div className="neu-surface-raised group relative flex min-h-[300px] flex-1 flex-col justify-end overflow-hidden rounded-[1.75rem] sm:min-h-[380px] lg:min-h-full">
-                {!heroImgFailed ? (
-                  <img
-                    src={settings.heroBannerUrl || HERO_PESANTREN_PATH}
-                    alt="Kompleks Masjid dan Asrama Pondok Pesantren Salaf Al Maliki Pekalongan"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgFailed(true)}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0B5D43] to-[#063A29]">
-                    <Building2 className="h-20 w-20 text-white/30" aria-hidden="true" />
-                  </div>
-                )}
-
-                <InlinePhotoBadge
-                  currentUrl={settings.heroBannerUrl}
-                  label="Foto Panggung Utama Hero"
+                <HeroSplineScene
+                  sceneUrl={DEFAULT_SPLINE_HERO_URL}
+                  fallbackPhotoUrl={settings.heroBannerUrl || HERO_PESANTREN_PATH}
                   adminToken={adminToken}
-                  positionClass="top-3 right-3"
-                  onSaveUrl={(url) => onSaveSettings({ heroBannerUrl: url })}
+                  onSaveFallbackPhotoUrl={(url) => onSaveSettings({ heroBannerUrl: url })}
                 />
 
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#03261B]/95 via-[#063A29]/35 to-transparent"
+                  className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-[#03261B]/90 via-[#063A29]/25 to-transparent"
                 />
 
-                <div className="relative z-10 space-y-2 p-5 text-white sm:p-6">
+                <div className="pointer-events-none relative z-10 space-y-2 p-5 text-white sm:p-6">
                   {settings.psbDibuka ? (
                     <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-emerald-200">
                       <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -592,7 +608,7 @@ export function BerandaSection({
                       Informasi Penerimaan Santri
                     </p>
                   )}
-                  <p className="font-display text-lg font-semibold text-white sm:text-xl">
+                  <p className="font-serif text-lg font-bold tracking-tight text-white sm:text-xl">
                     Pendidikan Tafaqquh fid-Din Putra &amp; Putri
                   </p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/20 pt-2.5 text-xs text-emerald-100">
@@ -608,7 +624,7 @@ export function BerandaSection({
                   </div>
                 </div>
               </div>
-            </div>
+            </ParallaxLayer>
 
             {/* 3. SISI KANAN: Teks Vertikal Bergaris Tepi / Outlined Kinetic Text (Desktop) */}
             <div
@@ -658,7 +674,7 @@ export function BerandaSection({
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-display truncate text-sm font-bold text-[#063A29]">
+                          <p className="font-serif truncate text-sm font-bold tracking-tight text-[#063A29]">
                             {card.title}
                           </p>
                           <p className="truncate text-[11px] text-slate-600">{card.subtitle}</p>
@@ -677,6 +693,7 @@ export function BerandaSection({
             </div>
           </div>
           </div>
+          </MagneticTiltCard>
         </CascadeCard>
       </EmeraldSectionPanel>
 
@@ -699,21 +716,29 @@ export function BerandaSection({
             </p>
             <h2
               id="prestasi-heading"
-              className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl"
+              className="mt-1 font-serif text-2xl font-bold tracking-tight sm:text-3xl"
             >
-              Prestasi Santri Pondok Pesantren Salaf Al Maliki
+              <SplitText
+                text="Prestasi Santri Pondok Pesantren Salaf Al Maliki"
+                variant="light"
+                highlightWords={['Prestasi', 'Santri', 'Al', 'Maliki']}
+              />
             </h2>
           </div>
 
           {adminToken && (
-            <button
+            <motion.button
               type="button"
+              data-motion-btn="true"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              transition={FIGMA_SPRING}
               onClick={openNewPrestasi}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-white/80 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border border-amber-100/80 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#063A29] shadow-[0_8px_18px_rgba(2,27,19,0.35)]"
             >
               <Plus className="h-4 w-4 text-[#0B5D43]" aria-hidden="true" />
               <span>Tambah Prestasi Santri</span>
-            </button>
+            </motion.button>
           )}
         </div>
 
@@ -829,23 +854,27 @@ export function BerandaSection({
                   data-magnetic="true"
                   className="neu-card-interactive group relative flex h-full flex-col justify-between overflow-hidden"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DCE5DF]">
-                    <img
-                      src={prestasi.fotoUrl || PRESTASI_AWARD_PATH}
-                      alt={`${prestasi.namaSantri} — ${prestasi.judulPrestasi}`}
-                      referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        e.currentTarget.src = PRESTASI_AWARD_PATH;
-                      }}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <InlinePhotoBadge
-                      currentUrl={prestasi.fotoUrl}
-                      label="Foto Santri Berprestasi"
-                      adminToken={adminToken}
-                      positionClass="top-2.5 right-2.5"
-                      onSaveUrl={(url) => handleUpdatePrestasiPhoto(prestasi.id, url)}
-                    />
+                  <div className="p-3 pb-0">
+                    <div className="neu-photo-frame relative aspect-[4/3] w-full">
+                      <div className="relative h-full w-full overflow-hidden rounded-[0.875rem] bg-[#DCE5DF]">
+                        <img
+                          src={prestasi.fotoUrl || PRESTASI_AWARD_PATH}
+                          alt={`${prestasi.namaSantri} — ${prestasi.judulPrestasi}`}
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            e.currentTarget.src = PRESTASI_AWARD_PATH;
+                          }}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <InlinePhotoBadge
+                        currentUrl={prestasi.fotoUrl}
+                        label="Foto Santri Berprestasi"
+                        adminToken={adminToken}
+                        positionClass="top-3 right-3"
+                        onSaveUrl={(url) => handleUpdatePrestasiPhoto(prestasi.id, url)}
+                      />
+                    </div>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between gap-3 p-5">
@@ -855,7 +884,7 @@ export function BerandaSection({
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">{prestasi.tahun}</span>
                       </div>
-                      <h3 className="font-display text-lg font-bold text-[#063A29]">
+                      <h3 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">
                         {prestasi.namaSantri}
                       </h3>
                       <p className="text-xs leading-relaxed text-slate-700">
@@ -900,9 +929,13 @@ export function BerandaSection({
             </p>
             <h2
               id="highlight-heading"
-              className="font-display mt-1 text-2xl font-bold text-white sm:text-3xl"
+              className="mt-1 font-serif text-2xl font-bold tracking-tight sm:text-3xl"
             >
-              Tradisi Salafiyah dalam Tata Kelola Modern
+              <SplitText
+                text="Tradisi Salafiyah dalam Tata Kelola Modern"
+                variant="light"
+                highlightWords={['Salafiyah', 'Modern']}
+              />
             </h2>
           </div>
           <p className="max-w-md text-sm text-emerald-50/90">
@@ -959,33 +992,35 @@ export function BerandaSection({
             return (
               <CascadeCard key={item.index} step={idx} className="h-full">
                 <AmbientFloat delay={idx * 0.75} duration={4.5 + idx * 0.35} className="h-full">
-                  <article className="neu-card-interactive flex h-full flex-col justify-between p-6 sm:p-7">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold tracking-wider text-[#0B5D43] tabular-nums">
-                          {item.index}.
-                        </span>
-                        <AmbientFloat delay={idx * 0.5 + 0.3} duration={4.0}>
-                          <div className="neu-surface-raised flex h-11 w-11 items-center justify-center rounded-xl text-[#084B36]">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </div>
-                        </AmbientFloat>
-                      </div>
+                  <MagneticTiltCard className="h-full" radiusClass="rounded-2xl">
+                    <article className="neu-card-interactive flex h-full flex-col justify-between p-6 sm:p-7">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-xs font-bold tracking-wider text-[#0B5D43] tabular-nums">
+                            {item.index}.
+                          </span>
+                          <AmbientFloat delay={idx * 0.5 + 0.3} duration={4.0}>
+                            <div className="neu-surface-raised flex h-11 w-11 items-center justify-center rounded-xl text-[#084B36]">
+                              <Icon className="h-5 w-5" aria-hidden="true" />
+                            </div>
+                          </AmbientFloat>
+                        </div>
 
-                      <div>
-                        <h3 className="font-display text-xl font-bold text-[#063A29]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-xs font-semibold text-[#0B5D43]">
-                          {item.subtitle}
+                        <div>
+                          <h3 className="font-serif text-xl font-bold tracking-tight text-[#063A29]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-xs font-semibold text-[#0B5D43]">
+                            {item.subtitle}
+                          </p>
+                        </div>
+
+                        <p className="text-sm leading-relaxed text-slate-700">
+                          {item.description}
                         </p>
                       </div>
-
-                      <p className="text-sm leading-relaxed text-slate-700">
-                        {item.description}
-                      </p>
-                    </div>
-                  </article>
+                    </article>
+                  </MagneticTiltCard>
                 </AmbientFloat>
               </CascadeCard>
             );
@@ -1007,9 +1042,13 @@ export function BerandaSection({
             </p>
             <h2
               id="portal-heading"
-              className="font-display text-2xl font-bold text-white sm:text-3xl"
+              className="font-serif text-2xl font-bold tracking-tight sm:text-3xl"
             >
-              Alamat Pesantren &amp; Sistem Terpadu Al-Maliki
+              <SplitText
+                text="Alamat Pesantren & Sistem Terpadu Al-Maliki"
+                variant="light"
+                highlightWords={['Sistem', 'Terpadu', 'Al-Maliki']}
+              />
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-emerald-50/90">
               Informasi lokasi resmi pondok pesantren beserta tautan sistem pengurus dan basis data akademik Madrasah Diniyah.
@@ -1120,7 +1159,7 @@ export function BerandaSection({
             </div>
           </form>
         ) : (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Kartu Lokasi Pondok Pesantren */}
             <CascadeCard step={0} className="h-full">
               <MagneticTiltCard className="h-full" radiusClass="rounded-2xl">
@@ -1144,7 +1183,7 @@ export function BerandaSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-lg font-bold text-[#063A29]">
+                    <h3 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">
                       Lokasi Kompleks Pesantren
                     </h3>
                     <p className="text-xs leading-relaxed text-slate-700">
@@ -1190,7 +1229,7 @@ export function BerandaSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-lg font-bold text-[#063A29]">
+                    <h3 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">
                       Portal Login Pengurus
                     </h3>
                     <p className="text-xs leading-relaxed text-slate-700">
@@ -1231,7 +1270,7 @@ export function BerandaSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-lg font-bold text-[#063A29]">
+                    <h3 className="font-serif text-lg font-bold tracking-tight text-[#063A29]">
                       Sistem Informasi Madrasah
                     </h3>
                     <p className="text-xs leading-relaxed text-slate-700">
