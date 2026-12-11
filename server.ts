@@ -47,6 +47,10 @@ interface StoredPortalSettings {
   keasramaanContent?: Record<string, unknown>;
   beritaItems?: unknown[];
   prestasiItems?: unknown[];
+  kegiatanSections?: unknown[];
+  strukturOrganisasi?: unknown[];
+  fotoKegiatanHeader?: Record<string, unknown>;
+  strukturOrganisasiHeader?: Record<string, unknown>;
 }
 
 interface StoredPendaftar {
@@ -95,6 +99,7 @@ function isLegacyOrEmptyLogo(url: unknown): boolean {
   if (!trimmed) return true;
   return (
     trimmed === 'https://phototourl.com' ||
+    trimmed.includes('2026-12-11-6c2c8ac4-242e-45e2-8306-ad3f92c970e0') ||
     trimmed.includes('3c457b71-8b13-41bc-8e98-d0ee4d81ab51') ||
     trimmed.includes('0f99dc5b-962a-4c14-bfe6-02c156eca3b2') ||
     trimmed.includes('logo_al_maliki_1796700037085')
@@ -168,8 +173,8 @@ const DEFAULT_SETTINGS: StoredPortalSettings = {
     'Kemampuan Kitab & Bahasa Arab | Khusus pendaftar kelas lanjutan (2 TSW s/d 3 ALY): tes membaca teks gundul dan pemahaman Nahwu-Shorof.',
     'Wawancara Adab & Kesiapan Mukim | Penilaian motivasi belajar, kesiapan tinggal di asrama, dan kesepakatan wali santri.',
   ].join('\n'),
-  pengurusUrl: 'https://pengurus.almaliki-pekalongan.id',
-  simMadrasahUrl: 'https://simad.almaliki-pekalongan.id',
+  pengurusUrl: 'https://enterprise-securitythreat-intellige.vercel.app/',
+  simMadrasahUrl: 'https://absensi-database-dan-sistem-managem.vercel.app/',
 };
 
 const DEFAULT_STORE: StoreShape = {
@@ -198,12 +203,21 @@ function ensureStoreLoaded(): StoreShape {
     const candidatePonpes = rawSettings.logo_ponpes_url || rawSettings.logoUrl;
     const candidateBanom = rawSettings.logo_banom_url || rawSettings.logoMadrasahUrl;
 
+    const isLegacyPengurusUrl =
+      !rawSettings.pengurusUrl ||
+      rawSettings.pengurusUrl === 'https://pengurus.almaliki-pekalongan.id';
+    const isLegacySimUrl =
+      !rawSettings.simMadrasahUrl ||
+      rawSettings.simMadrasahUrl === 'https://simad.almaliki-pekalongan.id';
+
     const needsUpgrade =
       'logoUrl' in rawSettings ||
       'logoMadrasahUrl' in rawSettings ||
       isLegacyOrEmptyLogo(candidateNavbar) ||
       isLegacyOrEmptyLogo(candidatePonpes) ||
-      isLegacyOrEmptyLogo(candidateBanom);
+      isLegacyOrEmptyLogo(candidateBanom) ||
+      isLegacyPengurusUrl ||
+      isLegacySimUrl;
 
     delete rawSettings.logoUrl;
     delete rawSettings.logoMadrasahUrl;
@@ -220,6 +234,12 @@ function ensureStoreLoaded(): StoreShape {
       logo_banom_url: isLegacyOrEmptyLogo(candidateBanom)
         ? OFFICIAL_BANOM_LOGO_URL
         : String(candidateBanom).trim(),
+      pengurusUrl: isLegacyPengurusUrl
+        ? DEFAULT_SETTINGS.pengurusUrl
+        : String(rawSettings.pengurusUrl).trim(),
+      simMadrasahUrl: isLegacySimUrl
+        ? DEFAULT_SETTINGS.simMadrasahUrl
+        : String(rawSettings.simMadrasahUrl).trim(),
     };
 
     const hydratedStore: StoreShape = {
@@ -788,6 +808,40 @@ async function startServer() {
       keasramaanContent: sanitizeNestedGaleri(body.keasramaanContent, prev.keasramaanContent),
       beritaItems: nextBerita,
       prestasiItems: nextPrestasi,
+      kegiatanSections: Array.isArray(body.kegiatanSections)
+        ? body.kegiatanSections.slice(0, 24)
+        : prev.kegiatanSections,
+      strukturOrganisasi: Array.isArray(body.strukturOrganisasi)
+        ? body.strukturOrganisasi.slice(0, 60)
+        : prev.strukturOrganisasi,
+      fotoKegiatanHeader:
+        body.fotoKegiatanHeader && typeof body.fotoKegiatanHeader === 'object'
+          ? {
+              badge: sanitizeText(body.fotoKegiatanHeader.badge, 80, 'DOKUMENTASI & GALERI SANTRI'),
+              judul: sanitizeText(
+                body.fotoKegiatanHeader.judul,
+                160,
+                'Foto Kegiatan Pondok Pesantren Salaf Al-Maliki'
+              ),
+              deskripsi: sanitizeText(body.fotoKegiatanHeader.deskripsi, 600, ''),
+            }
+          : prev.fotoKegiatanHeader,
+      strukturOrganisasiHeader:
+        body.strukturOrganisasiHeader && typeof body.strukturOrganisasiHeader === 'object'
+          ? {
+              badge: sanitizeText(
+                body.strukturOrganisasiHeader.badge,
+                80,
+                'KEPENGURUSAN & KHIDMAH'
+              ),
+              judul: sanitizeText(
+                body.strukturOrganisasiHeader.judul,
+                160,
+                'Struktur Organisasi Pondok Pesantren Salaf Al-Maliki'
+              ),
+              deskripsi: sanitizeText(body.strukturOrganisasiHeader.deskripsi, 600, ''),
+            }
+          : prev.strukturOrganisasiHeader,
     };
 
     store.settings = updated;
@@ -883,7 +937,7 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);

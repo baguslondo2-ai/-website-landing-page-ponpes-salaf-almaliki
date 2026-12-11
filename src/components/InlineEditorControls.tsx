@@ -59,24 +59,39 @@ export function InlinePhotoBadge({
         reader.readAsDataURL(file);
       });
 
-      const res = await fetch('/api/upload-image', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${adminToken}`,
-        },
-        body: JSON.stringify({
-          mimeType: file.type,
-          base64Data,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || 'Gagal mengunggah foto.');
+      let uploadedUrl = base64Data;
+      try {
+        const res = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${adminToken}`,
+          },
+          body: JSON.stringify({
+            mimeType: file.type,
+            base64Data,
+          }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data?.url) {
+            uploadedUrl = data.url;
+          }
+        } else if (contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data?.error) {
+            throw new Error(data.error);
+          }
+        }
+      } catch (uploadErr) {
+        if (uploadErr instanceof Error && uploadErr.message !== 'Failed to fetch') {
+          throw uploadErr;
+        }
       }
 
-      setDraftUrl(data.url);
-      await onSaveUrl(data.url);
+      setDraftUrl(uploadedUrl);
+      await onSaveUrl(uploadedUrl);
       setEditing(false);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Gagal mengunggah foto.');

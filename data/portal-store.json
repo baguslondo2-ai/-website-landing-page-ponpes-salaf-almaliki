@@ -36,8 +36,8 @@
     "syaratBerkasText": "Niat tulus menuntut ilmu agama dan siap mematuhi tata tertib Pondok Pesantren Salaf Al Maliki.\nMenyerahkan fotokopi Kartu Keluarga (KK) dan Akta Kelahiran masing-masing 2 lembar saat daftar ulang.\nMenyerahkan fotokopi KTP Orang Tua / Wali Santri serta pas foto terbaru ukuran 3×4 (4 lembar).\nDiantar langsung oleh Orang Tua / Wali Santri pada saat kedatangan dan ikrar penyerahan santri.\nMenyelesaikan pengisian formulir pendaftaran online dan konfirmasi kepada Panitia PSB.",
     "jadwalTesText": "Pendaftaran Online | Setiap Hari (07:00 – 21:00 WIB) | Isi formulir biodata lengkap dan dapatkan Kartu Bukti Pendaftaran 3D secara langsung.\nKonfirmasi Panitia WA | Maks. 1×24 Jam setelah daftar | Kirimkan bukti pendaftaran ke WhatsApp Panitia PSB untuk verifikasi jadwal kehadiran.\nUjian Penempatan Kelas | Gelombang I: 10–30 Syawal · Gelombang II: 1–20 Dzulqa’dah | Tes baca Al-Qur’an, dasar kitab, dan wawancara bersama tim penguji Madrasah Diniyah.\nDaftar Ulang & Mukim | Awal Tahun Ajaran Baru | Penyerahan berkas fisik, penempatan kamar asrama, dan orientasi santri baru.",
     "materiUjianText": "Baca Al-Qur’an & Tajwid | Kelancaran membaca Al-Qur’an bin-nadzor, makharijul huruf, serta pemahaman hukum tajwid dasar.\nDasar Fiqih Ibadah | Pemahaman praktis tata cara thaharah (wudhu & mandi wajib), bacaan dan gerakan sholat fardhu.\nKemampuan Kitab & Bahasa Arab | Khusus pendaftar kelas lanjutan (2 TSW s/d 3 ALY): tes membaca teks gundul dan pemahaman Nahwu-Shorof.\nWawancara Adab & Kesiapan Mukim | Penilaian motivasi belajar, kesiapan tinggal di asrama, dan kesepakatan wali santri.",
-    "pengurusUrl": "https://pengurus.almaliki-pekalongan.id",
-    "simMadrasahUrl": "https://simad.almaliki-pekalongan.id",
+    "pengurusUrl": "https://enterprise-securitythreat-intellige.vercel.app/",
+    "simMadrasahUrl": "https://absensi-database-dan-sistem-managem.vercel.app/",
     "latarBelakang": {
       "judul": "Latar Belakang Berdirinya Pondok Pesantren Salaf Al Maliki",
       "fotoUrl": "/src/assets/images/hero_pesantren_al_maliki_1796700037976.jpg",

@@ -1,13 +1,16 @@
 import type {
   BeritaItem,
   KeasramaanContent,
+  KegiatanSectionItem,
   LatarBelakangContent,
   LbmContent,
   MadrasahJenjangContent,
   MurotilContent,
+  PageHeaderContent,
   PkbmContent,
   PortalSettings,
   PrestasiItem,
+  StrukturOrganisasiMember,
 } from '../types/portal';
 
 export const GENERATED_LOGO_PATH = '/src/assets/images/logo_al_maliki_1796700037085.jpg';
@@ -25,6 +28,10 @@ export const OFFICIAL_PONPES_LOGO_URL =
   'https://cdn.phototourl.com/member/2026-12-08-32220b54-dca3-4d8d-a5cb-7bc2745f8c2f.webp';
 export const OFFICIAL_BANOM_LOGO_URL =
   'https://cdn.phototourl.com/member/2026-12-08-db2a2358-f5b9-4294-b02c-1d10fc40aff4.png';
+export const DEFAULT_PENGURUS_URL =
+  'https://enterprise-securitythreat-intellige.vercel.app/';
+export const DEFAULT_SIM_MADRASAH_URL =
+  'https://absensi-database-dan-sistem-managem.vercel.app/';
 
 export function isLegacyOrEmptyLogoUrl(url?: string | null): boolean {
   if (!url || typeof url !== 'string') return true;
@@ -32,6 +39,7 @@ export function isLegacyOrEmptyLogoUrl(url?: string | null): boolean {
   if (!trimmed) return true;
   return (
     trimmed === 'https://phototourl.com' ||
+    trimmed.includes('2026-12-11-6c2c8ac4-242e-45e2-8306-ad3f92c970e0') ||
     trimmed.includes('3c457b71-8b13-41bc-8e98-d0ee4d81ab51') ||
     trimmed.includes('0f99dc5b-962a-4c14-bfe6-02c156eca3b2') ||
     trimmed.includes('logo_al_maliki_1796700037085')
@@ -610,6 +618,284 @@ export const DEFAULT_PRESTASI_ITEMS: PrestasiItem[] = [
   },
 ];
 
+export const DEFAULT_KEGIATAN_SECTIONS: KegiatanSectionItem[] = [
+  {
+    id: 'kegiatan-kitab-madin',
+    judul: '1. Pengajian Kitab Kuning & Madrasah Diniyah',
+    deskripsi:
+      'Kegiatan belajar mengajar Madrasah Diniyah Salafiyah berjenjang (1 Tsanawiyah – 3 Aliyah) dengan metode sorogan, bandongan, serta musyawarah kitab kuning.',
+    fotoItems: [
+      {
+        id: 'foto-kitab-1',
+        url: KITAB_STUDY_PATH,
+        caption: 'Halaqah pengajian kitab kuning muktabarah bersama asatidz Madrasah Diniyah.',
+      },
+      {
+        id: 'foto-kitab-2',
+        url: HERO_PESANTREN_PATH,
+        caption: 'Suasana pendopo pengajian utama dan majelis taklim santri Pondok Salaf Al Maliki.',
+      },
+      {
+        id: 'foto-kitab-3',
+        url: BAHTSUL_MASAIL_PATH,
+        caption: 'Musyawarah dan takror pendalaman kitab Fathul Qorib serta Alfiyah Ibnu Malik.',
+      },
+    ],
+  },
+  {
+    id: 'kegiatan-lbm',
+    judul: '2. Lajnah Bahtsul Masail (LBM)',
+    deskripsi:
+      'Forum ilmiah santri dalam mengkaji permasalahan fiqih dan ushul fiqih kontemporer merujuk langsung pada khazanah kitab kuning Ahlussunnah wal Jamaah.',
+    fotoItems: [
+      {
+        id: 'foto-lbm-1',
+        url: BAHTSUL_MASAIL_PATH,
+        caption: 'Musyawarah Bahtsul Masail Kubro delegasi kamar dan jenjang Aliyah.',
+      },
+      {
+        id: 'foto-lbm-2',
+        url: PRESTASI_AWARD_PATH,
+        caption: 'Apresiasi tim delegasi LBM Pondok Pesantren Salaf Al Maliki Pekalongan.',
+      },
+      {
+        id: 'foto-lbm-3',
+        url: KITAB_STUDY_PATH,
+        caption: 'Telaah ibarot referensi kitab kuning muktabarah bersama dewan perumus.',
+      },
+    ],
+  },
+  {
+    id: 'kegiatan-murotil',
+    judul: "3. Murotilil Qur'an",
+    deskripsi:
+      'Pembinaan bacaan Al-Qur’an bin-nadzor, tahsin tajwid, makharijul huruf, serta setoran hafalan santri secara bertalaqqi dan bersanad.',
+    fotoItems: [
+      {
+        id: 'foto-murotil-1',
+        url: QURAN_MUROTIL_PATH,
+        caption: 'Majelis simaan dan bimbingan tahsin Murotilil Qur’an santri Al Maliki.',
+      },
+      {
+        id: 'foto-murotil-2',
+        url: HERO_PESANTREN_PATH,
+        caption: 'Pelaksanaan khataman dan istighotsah rutin santri putra dan putri.',
+      },
+      {
+        id: 'foto-murotil-3',
+        url: PRESTASI_AWARD_PATH,
+        caption: 'Santri berprestasi program Murotilil Qur’an dalam ajang musabaqah tilawah.',
+      },
+    ],
+  },
+  {
+    id: 'kegiatan-asrama',
+    judul: '4. Kegiatan Keasramaan & Muhadatsah',
+    deskripsi:
+      'Pembiasaan harian kehidupan asrama mencakup sholat berjamaah, muhadatsah bahasa Arab pagi, ro’an kebersihan, dan pembinaan kedisiplinan santri.',
+    fotoItems: [
+      {
+        id: 'foto-asrama-1',
+        url: ASRAMA_MUHADATSAH_PATH,
+        caption: 'Latihan muhadatsah bahasa Arab pagi dan penguatan adab santri di asrama.',
+      },
+      {
+        id: 'foto-asrama-2',
+        url: PKBM_CLASS_PATH,
+        caption: 'Kegiatan belajar pendidikan kesetaraan PKBM Kejar Paket bagi santri mukim.',
+      },
+      {
+        id: 'foto-asrama-3',
+        url: QURAN_MUROTIL_PATH,
+        caption: 'Pembiasaan sholat berjamaah lima waktu dan tadarus bersama di mushola pondok.',
+      },
+    ],
+  },
+];
+
+export function isLegacyTwoPhotoKegiatanSections(
+  sections?: KegiatanSectionItem[] | null
+): boolean {
+  if (!Array.isArray(sections) || sections.length !== 4) return false;
+  const legacyPairs: Record<string, [string, string]> = {
+    'kegiatan-kitab-madin': ['foto-kitab-1', 'foto-kitab-2'],
+    'kegiatan-lbm': ['foto-lbm-1', 'foto-lbm-2'],
+    'kegiatan-murotil': ['foto-murotil-1', 'foto-murotil-2'],
+    'kegiatan-asrama': ['foto-asrama-1', 'foto-asrama-2'],
+  };
+  return sections.every((sec) => {
+    const pair = legacyPairs[sec.id];
+    return (
+      Boolean(pair) &&
+      Array.isArray(sec.fotoItems) &&
+      sec.fotoItems.length === 2 &&
+      sec.fotoItems[0]?.id === pair[0] &&
+      sec.fotoItems[1]?.id === pair[1]
+    );
+  });
+}
+
+export const DEFAULT_STRUKTUR_ORGANISASI: StrukturOrganisasiMember[] = [
+  {
+    id: 'org-pengasuh-1',
+    tier: 'pengasuh',
+    peranKelompok: 'Pimpinan Tertinggi',
+    nama: 'Romo KH. M. Saifuddin Amirin',
+    jabatan: 'Pengasuh Pondok Pesantren Salaf Al-Maliki',
+    fotoUrl: OFFICIAL_PONPES_LOGO_URL,
+  },
+  {
+    id: 'org-yayasan-1',
+    tier: 'yayasan',
+    peranKelompok: 'Pengawas Yayasan',
+    nama: 'KH. Ahmad Masykur, M.Ag.',
+    jabatan: 'Ketua Pengawas Yayasan Al-Maliki',
+    fotoUrl: OFFICIAL_PONPES_LOGO_URL,
+  },
+  {
+    id: 'org-yayasan-2',
+    tier: 'yayasan',
+    peranKelompok: 'Pengawas Yayasan',
+    nama: 'H. Abdul Aziz, S.H.',
+    jabatan: 'Anggota Dewan Pengawas Yayasan',
+    fotoUrl: OFFICIAL_BANOM_LOGO_URL,
+  },
+  {
+    id: 'org-pimpinan-1',
+    tier: 'pimpinan',
+    peranKelompok: 'Pemimpin Harian',
+    nama: 'Ust. Muhammad Faizun',
+    jabatan: 'Ketua Pondok / Lurah Pondok',
+    fotoUrl: KITAB_STUDY_PATH,
+  },
+  {
+    id: 'org-pimpinan-2',
+    tier: 'pimpinan',
+    peranKelompok: 'Pemimpin Harian',
+    nama: 'Ust. Ahmad Fauzan',
+    jabatan: 'Wakil Ketua Pondok',
+    fotoUrl: BAHTSUL_MASAIL_PATH,
+  },
+  {
+    id: 'org-sekretaris-1',
+    tier: 'sekretaris_bendahara',
+    peranKelompok: 'Sekretaris',
+    nama: 'Ust. Bagus Danial',
+    jabatan: 'Sekretaris 1',
+    fotoUrl: OFFICIAL_PONPES_LOGO_URL,
+  },
+  {
+    id: 'org-sekretaris-2',
+    tier: 'sekretaris_bendahara',
+    peranKelompok: 'Sekretaris',
+    nama: 'Ust. Wildan Hakim',
+    jabatan: 'Sekretaris 2',
+    fotoUrl: PKBM_CLASS_PATH,
+  },
+  {
+    id: 'org-bendahara-1',
+    tier: 'sekretaris_bendahara',
+    peranKelompok: 'Bendahara',
+    nama: 'Ust. Lukmanul Hakim',
+    jabatan: 'Bendahara 1',
+    fotoUrl: HERO_PESANTREN_PATH,
+  },
+  {
+    id: 'org-bendahara-2',
+    tier: 'sekretaris_bendahara',
+    peranKelompok: 'Bendahara',
+    nama: 'Ust. Nurul Huda',
+    jabatan: 'Bendahara 2',
+    fotoUrl: QURAN_MUROTIL_PATH,
+  },
+  {
+    id: 'org-pendidikan-1',
+    tier: 'dewan_pendidikan',
+    peranKelompok: 'Dewan Pendidikan',
+    nama: 'Ust. M. Sholihuddin',
+    jabatan: 'Ketua Dewan Pendidikan (Madin)',
+    fotoUrl: KITAB_STUDY_PATH,
+  },
+  {
+    id: 'org-pendidikan-2',
+    tier: 'dewan_pendidikan',
+    peranKelompok: 'Dewan Pendidikan',
+    nama: 'Ust. Syahrul Munir',
+    jabatan: 'Staf Dewan Pendidikan (Tsanawiyah)',
+    fotoUrl: BAHTSUL_MASAIL_PATH,
+  },
+  {
+    id: 'org-pendidikan-3',
+    tier: 'dewan_pendidikan',
+    peranKelompok: 'Dewan Pendidikan',
+    nama: 'Ust. Zainal Abidin',
+    jabatan: 'Staf Dewan Pendidikan (Aliyah)',
+    fotoUrl: QURAN_MUROTIL_PATH,
+  },
+  {
+    id: 'org-keamanan-1',
+    tier: 'dewan_keamanan',
+    peranKelompok: 'Dewan Keamanan',
+    nama: 'Ust. Ahmad Rifai',
+    jabatan: 'Ketua Dewan Keamanan & Ketertiban',
+    fotoUrl: ASRAMA_MUHADATSAH_PATH,
+  },
+  {
+    id: 'org-keamanan-2',
+    tier: 'dewan_keamanan',
+    peranKelompok: 'Dewan Keamanan',
+    nama: 'Ust. Khoirul Anam',
+    jabatan: 'Staf Dewan Keamanan & Perizinan',
+    fotoUrl: HERO_PESANTREN_PATH,
+  },
+  {
+    id: 'org-keamanan-3',
+    tier: 'dewan_keamanan',
+    peranKelompok: 'Dewan Keamanan',
+    nama: 'Ust. Maulana Yusuf',
+    jabatan: 'Staf Dewan Keamanan & Keasramaan',
+    fotoUrl: PRESTASI_AWARD_PATH,
+  },
+  {
+    id: 'org-perlengkapan-1',
+    tier: 'dewan_perlengkapan',
+    peranKelompok: 'Dewan Perlengkapan',
+    nama: 'Ust. Fajar Shodiq',
+    jabatan: 'Ketua Dewan Perlengkapan & Sarpras',
+    fotoUrl: HERO_PESANTREN_PATH,
+  },
+  {
+    id: 'org-perlengkapan-2',
+    tier: 'dewan_perlengkapan',
+    peranKelompok: 'Dewan Perlengkapan',
+    nama: 'Ust. Wahyu Hidayat',
+    jabatan: 'Staf Dewan Perlengkapan',
+    fotoUrl: PKBM_CLASS_PATH,
+  },
+  {
+    id: 'org-perlengkapan-3',
+    tier: 'dewan_perlengkapan',
+    peranKelompok: 'Dewan Perlengkapan',
+    nama: 'Ust. Hasan Basri',
+    jabatan: 'Staf Dewan Perlengkapan & Kebersihan',
+    fotoUrl: ASRAMA_MUHADATSAH_PATH,
+  },
+];
+
+export const DEFAULT_FOTO_KEGIATAN_HEADER: PageHeaderContent = {
+  badge: 'DOKUMENTASI & GALERI SANTRI',
+  judul: 'Foto Kegiatan Pondok Pesantren Salaf Al-Maliki',
+  deskripsi:
+    'Arsip visual setiap unit kegiatan santri—mulai dari pengajian kitab kuning Madrasah Diniyah, Lajnah Bahtsul Masail, majelis Murotilil Qur’an, hingga pembinaan keasramaan dan muhadatsah.',
+};
+
+export const DEFAULT_STRUKTUR_ORGANISASI_HEADER: PageHeaderContent = {
+  badge: 'KEPENGURUSAN & KHIDMAH',
+  judul: 'Struktur Organisasi Pondok Pesantren Salaf Al-Maliki',
+  deskripsi:
+    'Bagan hierarki resmi kepengurusan Pondok Pesantren Salaf Al-Maliki Pekalongan mulai dari Pengasuh sebagai pemimpin utama, Pengawas Yayasan, Ketua Pondok sebagai pemimpin harian, Sekretaris & Bendahara, hingga Dewan Pendidikan, Keamanan, dan Perlengkapan.',
+};
+
 export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
   navbar_logo_url: OFFICIAL_NAVBAR_LOGO_URL,
   logo_ponpes_url: OFFICIAL_PONPES_LOGO_URL,
@@ -648,8 +934,8 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
   syaratBerkasText: SYARAT_PENDAFTARAN.join('\n'),
   jadwalTesText: ALUR_SELEKSI.map((a) => `${a.judul} | ${a.jadwal} | ${a.detail}`).join('\n'),
   materiUjianText: MATERI_UJIAN.map((m) => `${m.kategori} | ${m.deskripsi}`).join('\n'),
-  pengurusUrl: 'https://pengurus.almaliki-pekalongan.id',
-  simMadrasahUrl: 'https://simad.almaliki-pekalongan.id',
+  pengurusUrl: DEFAULT_PENGURUS_URL,
+  simMadrasahUrl: DEFAULT_SIM_MADRASAH_URL,
   latarBelakang: DEFAULT_LATAR_BELAKANG,
   lbmContent: DEFAULT_LBM_CONTENT,
   madrasahTsanawiyah: DEFAULT_MADRASAH_TSANAWIYAH,
@@ -659,6 +945,10 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
   keasramaanContent: DEFAULT_KEASRAMAAN_CONTENT,
   beritaItems: DEFAULT_BERITA_ITEMS,
   prestasiItems: DEFAULT_PRESTASI_ITEMS,
+  kegiatanSections: DEFAULT_KEGIATAN_SECTIONS,
+  strukturOrganisasi: DEFAULT_STRUKTUR_ORGANISASI,
+  fotoKegiatanHeader: DEFAULT_FOTO_KEGIATAN_HEADER,
+  strukturOrganisasiHeader: DEFAULT_STRUKTUR_ORGANISASI_HEADER,
 };
 
 export function mergePortalSettings(
@@ -684,12 +974,25 @@ export function mergePortalSettings(
     ? OFFICIAL_BANOM_LOGO_URL
     : String(candidateBanom).trim();
 
+  const resolvedPengurusUrl =
+    !rawIncoming.pengurusUrl ||
+    rawIncoming.pengurusUrl === 'https://pengurus.almaliki-pekalongan.id'
+      ? DEFAULT_PENGURUS_URL
+      : String(rawIncoming.pengurusUrl).trim();
+  const resolvedSimUrl =
+    !rawIncoming.simMadrasahUrl ||
+    rawIncoming.simMadrasahUrl === 'https://simad.almaliki-pekalongan.id'
+      ? DEFAULT_SIM_MADRASAH_URL
+      : String(rawIncoming.simMadrasahUrl).trim();
+
   return {
     ...base,
     ...rawIncoming,
     navbar_logo_url: resolvedNavbarLogo,
     logo_ponpes_url: resolvedPonpesLogo,
     logo_banom_url: resolvedBanomLogo,
+    pengurusUrl: resolvedPengurusUrl,
+    simMadrasahUrl: resolvedSimUrl,
     galeriItems: Array.isArray(incoming.galeriItems) ? incoming.galeriItems : base.galeriItems,
     latarBelakang: incoming.latarBelakang
       ? { ...base.latarBelakang, ...incoming.latarBelakang }
@@ -755,5 +1058,19 @@ export function mergePortalSettings(
     prestasiItems: Array.isArray(incoming.prestasiItems)
       ? incoming.prestasiItems
       : base.prestasiItems,
+    kegiatanSections:
+      Array.isArray(incoming.kegiatanSections) &&
+      !isLegacyTwoPhotoKegiatanSections(incoming.kegiatanSections)
+        ? incoming.kegiatanSections
+        : base.kegiatanSections,
+    strukturOrganisasi: Array.isArray(incoming.strukturOrganisasi)
+      ? incoming.strukturOrganisasi
+      : base.strukturOrganisasi,
+    fotoKegiatanHeader: incoming.fotoKegiatanHeader
+      ? { ...base.fotoKegiatanHeader, ...incoming.fotoKegiatanHeader }
+      : base.fotoKegiatanHeader,
+    strukturOrganisasiHeader: incoming.strukturOrganisasiHeader
+      ? { ...base.strukturOrganisasiHeader, ...incoming.strukturOrganisasiHeader }
+      : base.strukturOrganisasiHeader,
   };
 }

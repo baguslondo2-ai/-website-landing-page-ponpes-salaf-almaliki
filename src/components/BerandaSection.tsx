@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Building2,
   Check,
   ClipboardCheck,
   Database,
@@ -14,21 +15,17 @@ import {
   Pencil,
   Plus,
   Shield,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
 import {
-  BAHTSUL_MASAIL_PATH,
-  GENERATED_LOGO_PATH,
   HERO_PESANTREN_PATH,
   HIGHLIGHT_CARDS,
-  KITAB_STUDY_PATH,
   OFFICIAL_BANOM_LOGO_URL,
   OFFICIAL_PONPES_LOGO_URL,
   PESANTREN_INFO,
-  PKBM_CLASS_PATH,
   PRESTASI_AWARD_PATH,
-  QURAN_MUROTIL_PATH,
 } from '../data/pesantrenData';
 import type { MainTab, PortalSettings, PrestasiItem } from '../types/portal';
 import { motion } from 'motion/react';
@@ -47,7 +44,6 @@ import {
   ParallaxLayer,
   SplitText,
 } from './SlowMoCascade';
-import { WelcomeLottieBadge } from './WelcomeLottieBadge';
 
 interface BerandaSectionProps {
   settings: PortalSettings;
@@ -57,40 +53,6 @@ interface BerandaSectionProps {
   onOpenArticle: (articleId: string) => void;
   onSaveSettings: (partial: Partial<PortalSettings>) => Promise<void>;
 }
-
-interface QuickProgramCard {
-  tab: MainTab;
-  title: string;
-  subtitle: string;
-  image: string;
-}
-
-const QUICK_PROGRAM_CARDS: QuickProgramCard[] = [
-  {
-    tab: 'pendidikan-tsanawiyah',
-    title: 'Madrasah Diniyah',
-    subtitle: '1 Tsanawiyah – 3 Aliyah',
-    image: KITAB_STUDY_PATH,
-  },
-  {
-    tab: 'pendidikan-murotil',
-    title: "Murotilil Qur'an",
-    subtitle: 'Tahfidz & Binadzor Bersanad',
-    image: QURAN_MUROTIL_PATH,
-  },
-  {
-    tab: 'banom-lbm',
-    title: 'Bahtsul Masail',
-    subtitle: 'Kajian Fiqih Kontemporer',
-    image: BAHTSUL_MASAIL_PATH,
-  },
-  {
-    tab: 'pendidikan-pkbm',
-    title: 'PKBM (Kejar Paket)',
-    subtitle: 'Kesetaraan Paket A · B · C',
-    image: PKBM_CLASS_PATH,
-  },
-];
 
 const HIGHLIGHT_ICONS = [BookOpen, Layers, Database];
 
@@ -180,17 +142,34 @@ export function BerandaSection({
           setSavingBlock(false);
           return;
         }
-        const pinRes = await fetch('/api/admin/change-pin', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${adminToken}`,
-          },
-          body: JSON.stringify({ newPin: newPin.trim() }),
-        });
-        const pinData = await pinRes.json();
-        if (!pinRes.ok) {
-          setPinMsg(pinData?.error || 'Gagal memperbarui PIN Admin.');
+        try {
+          const pinRes = await fetch('/api/admin/change-pin', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${adminToken}`,
+            },
+            body: JSON.stringify({ newPin: newPin.trim() }),
+          });
+          const contentType = pinRes.headers.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const pinData = await pinRes.json();
+            if (!pinRes.ok) {
+              setPinMsg(pinData?.error || 'Gagal memperbarui PIN Admin.');
+              setSavingBlock(false);
+              return;
+            }
+          } else if (!pinRes.ok) {
+            setPinMsg(
+              'Pada hosting statis Vercel, ubah PIN melalui variabel lingkungan VITE_ADMIN_PIN.'
+            );
+            setSavingBlock(false);
+            return;
+          }
+        } catch {
+          setPinMsg(
+            'Pada hosting statis Vercel, ubah PIN melalui variabel lingkungan VITE_ADMIN_PIN.'
+          );
           setSavingBlock(false);
           return;
         }
@@ -432,117 +411,6 @@ export function BerandaSection({
                     Sinergi pendidikan kitab kuning bersanad salafiyah, Madrasah Diniyah enam jenjang, serta layanan akademik dan pendaftaran santri secara digital.
                   </p>
                 </div>
-
-                {/* Kutipan Ringkas Pengasuh + Animasi Vektor Lottie Sambutan + Inline Edit */}
-                <figure className="neu-surface-inset relative rounded-2xl p-4">
-                  <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-[#c4d0c9]/60 pb-2">
-                    <div className="flex items-center gap-2.5">
-                      <WelcomeLottieBadge className="h-9 w-9 sm:h-10 sm:w-10" />
-                      <div>
-                        <p className="text-[11px] font-bold tracking-wider uppercase text-[#0B5D43]">
-                          Sambutan Selamat Datang
-                        </p>
-                        <p className="text-[11px] text-slate-600">Pesan Pengasuh Pesantren</p>
-                      </div>
-                    </div>
-                    {adminToken && !editingQuote && (
-                      <InlineEditButton
-                        onClick={() => {
-                          setDraftSambutan(settings.sambutanPengasuh);
-                          setDraftPengasuh(settings.namaPengasuh);
-                          setEditingQuote(true);
-                        }}
-                      />
-                    )}
-                  </div>
-
-                  {!editingQuote ? (
-                    <div className="flex items-start gap-3.5">
-                      <div className="relative h-11 w-11 shrink-0 overflow-visible">
-                        <div className="h-11 w-11 overflow-hidden rounded-xl border border-white/80 bg-[#E8EFEA] shadow-[4px_4px_8px_#c4d0c9,-4px_-4px_8px_#ffffff]">
-                          <img
-                            src={
-                              pengasuhImgFailed
-                                ? GENERATED_LOGO_PATH
-                                : settings.fotoPengasuhUrl || GENERATED_LOGO_PATH
-                            }
-                            alt={settings.namaPengasuh}
-                            referrerPolicy="no-referrer"
-                            onError={() => setPengasuhImgFailed(true)}
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                        <InlinePhotoBadge
-                          currentUrl={settings.fotoPengasuhUrl}
-                          label="Foto Pengasuh"
-                          adminToken={adminToken}
-                          positionClass="-top-2.5 -right-2.5"
-                          popoverPlacement="left-up"
-                          onSaveUrl={(url) => onSaveSettings({ fotoPengasuhUrl: url })}
-                        />
-                      </div>
-                      <div className="min-w-0 space-y-1.5">
-                        <blockquote className="font-display line-clamp-3 text-xs leading-relaxed italic text-slate-700 sm:text-sm">
-                          “{settings.sambutanPengasuh}”
-                        </blockquote>
-                        <figcaption className="text-xs font-semibold text-[#063A29]">
-                          {settings.namaPengasuh}{' '}
-                          <span className="font-normal text-slate-600">
-                            · Pengasuh Pesantren
-                          </span>
-                        </figcaption>
-                      </div>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSaveQuote} className="space-y-3">
-                      <div className="space-y-1.5">
-                        <label className="block text-xs font-semibold text-[#063A29]">
-                          Sambutan Pengasuh
-                        </label>
-                        <textarea
-                          rows={4}
-                          required
-                          value={draftSambutan}
-                          onChange={(e) => setDraftSambutan(e.target.value)}
-                          className="neu-input w-full px-3.5 py-2.5 text-sm text-slate-800"
-                        />
-                      </div>
-                      <div className="space-y-1.5">
-                        <label className="block text-xs font-semibold text-[#063A29]">
-                          Nama Pengasuh
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={draftPengasuh}
-                          onChange={(e) => setDraftPengasuh(e.target.value)}
-                          className="neu-input w-full px-3.5 py-2 text-sm text-slate-800"
-                        />
-                      </div>
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setEditingQuote(false)}
-                          className="btn-neu-3d rounded-xl px-3 py-1.5 text-xs"
-                        >
-                          Batal
-                        </button>
-                        <button
-                          type="submit"
-                          disabled={savingBlock}
-                          className="btn-emerald-3d inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"
-                        >
-                          {savingBlock ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Check className="h-3.5 w-3.5" />
-                          )}
-                          <span>Simpan</span>
-                        </button>
-                      </div>
-                    </form>
-                  )}
-                </figure>
               </div>
 
               {/* Tombol Aksi Pil Rounded (Figma Motion Spring whileHover / whileTap) */}
@@ -644,58 +512,290 @@ export function BerandaSection({
             </span>
           </div>
 
-          {/* 4. DERETAN MINI-CARD PILIHAN CEPAT DI BAGIAN BAWAH HERO */}
-          <div className="mt-6 border-t border-[#c4d0c9]/75 pt-5">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[11px] font-bold tracking-widest uppercase text-[#064E3B]">
-                Pilihan Cepat Program &amp; Badan Otonom
-              </p>
-              <p className="text-xs text-slate-600">
-                Pilih unit pendidikan untuk melihat kurikulum &amp; jadwal kegiatan
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {QUICK_PROGRAM_CARDS.map((card, idx) => (
-                <CascadeCard key={card.tab} step={idx + 1} className="h-full">
-                  <MagneticTiltCard className="h-full" radiusClass="rounded-2xl">
-                    <button
-                      type="button"
-                      onClick={() => onNavigateTab(card.tab)}
-                      className="neu-surface-raised group flex h-full w-full items-center justify-between gap-3 rounded-2xl p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="h-13 w-13 shrink-0 overflow-hidden rounded-xl border border-white/80 bg-[#DCE5DF]">
-                          <img
-                            src={card.image}
-                            alt={card.title}
-                            referrerPolicy="no-referrer"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-serif truncate text-sm font-bold tracking-tight text-[#063A29]">
-                            {card.title}
-                          </p>
-                          <p className="truncate text-[11px] text-slate-600">{card.subtitle}</p>
-                        </div>
-                      </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#064E3B]/10 text-[#064E3B] transition-colors duration-200 group-hover:bg-[#064E3B] group-hover:text-white">
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </button>
-                  </MagneticTiltCard>
-                </CascadeCard>
-              ))}
-            </div>
-          </div>
           </div>
           </MagneticTiltCard>
         </CascadeCard>
       </EmeraldSectionPanel>
+
+      {/* BENTO GRID: Kotak Dawuh Pengasuh (lg:col-span-7) & Tab-Tab Kecil Akses Cepat (lg:col-span-5) */}
+      <section
+        aria-label="Dawuh Pengasuh dan Akses Cepat Portal"
+        className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
+      >
+        {/* Kotak Kiri (lg:col-span-7): Kartu Dawuh / Kata-Kata Pengasuh dengan Slot Foto Besar */}
+        <CascadeCard step={0} className="lg:col-span-7">
+          <div className="flex h-full flex-col items-center gap-5 rounded-[2rem] border border-white/80 bg-[#E8EFEA] p-5 shadow-[10px_10px_22px_#becac3,-10px_-10px_22px_#ffffff] sm:flex-row sm:items-stretch sm:gap-6 sm:p-7">
+            {/* Slot Foto Pengasuh Ukuran Besar */}
+            <div className="relative h-64 w-full shrink-0 sm:h-72 sm:w-56 md:w-64">
+              <div className="neu-photo-frame h-full w-full p-2">
+                <div className="h-full w-full overflow-hidden rounded-[0.95rem] bg-[#DCE5DF]">
+                  <img
+                    src={
+                      pengasuhImgFailed
+                        ? OFFICIAL_PONPES_LOGO_URL
+                        : settings.fotoPengasuhUrl || OFFICIAL_PONPES_LOGO_URL
+                    }
+                    alt={settings.namaPengasuh}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPengasuhImgFailed(true)}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <InlinePhotoBadge
+                currentUrl={settings.fotoPengasuhUrl}
+                label="Foto Pengasuh"
+                buttonLabel="📷 Ganti Foto"
+                adminToken={adminToken}
+                positionClass="top-3 right-3"
+                popoverPlacement="right-down"
+                onSaveUrl={(url) => onSaveSettings({ fotoPengasuhUrl: url })}
+              />
+            </div>
+
+            {/* Kolom Kata-Kata / Dawuh Pengasuh */}
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-3.5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#c4d0c9]/75 pb-2.5">
+                <span className="text-[11px] font-bold tracking-widest uppercase text-[#084B36]">
+                  DAWUH PENGASUH
+                </span>
+                {adminToken && !editingQuote && (
+                  <InlineEditButton
+                    onClick={() => {
+                      setDraftSambutan(settings.sambutanPengasuh);
+                      setDraftPengasuh(settings.namaPengasuh);
+                      setEditingQuote(true);
+                    }}
+                  />
+                )}
+              </div>
+
+              {!editingQuote ? (
+                <>
+                  <blockquote className="font-serif text-lg leading-relaxed italic text-[#053526] sm:text-xl">
+                    “{settings.sambutanPengasuh}”
+                  </blockquote>
+                  <p className="text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                    Sinergi pendidikan kitab kuning bersanad salafiyah, Madrasah Diniyah enam jenjang, serta pembinaan akhlak harian santri di lingkungan asrama.
+                  </p>
+                  <div className="border-t border-[#c4d0c9]/75 pt-3">
+                    <p className="font-serif text-sm font-bold tracking-tight text-[#063A29] sm:text-base">
+                      {settings.namaPengasuh}
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Pengasuh Pondok Pesantren Salaf Al-Maliki Pekalongan
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <form onSubmit={handleSaveQuote} className="space-y-3">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-[#063A29]">
+                      Dawuh / Sambutan Pengasuh
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      value={draftSambutan}
+                      onChange={(e) => setDraftSambutan(e.target.value)}
+                      className="neu-input w-full px-3.5 py-2.5 text-sm text-slate-800"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-[#063A29]">
+                      Nama Lengkap Pengasuh
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={draftPengasuh}
+                      onChange={(e) => setDraftPengasuh(e.target.value)}
+                      className="neu-input w-full px-3.5 py-2 text-sm text-slate-800"
+                    />
+                  </div>
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingQuote(false)}
+                      className="btn-neu-3d rounded-xl px-3 py-1.5 text-xs"
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingBlock}
+                      className="btn-emerald-3d inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"
+                    >
+                      {savingBlock ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Check className="h-3.5 w-3.5" />
+                      )}
+                      <span>Simpan</span>
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </CascadeCard>
+
+        {/* Kotak Kanan (lg:col-span-5): Kumpulan Tab-Tab Kecil Akses Cepat */}
+        <CascadeCard step={1} className="lg:col-span-5">
+          <div className="flex h-full flex-col gap-4 rounded-[2rem] border border-white/80 bg-[#E8EFEA] p-5 shadow-[10px_10px_22px_#becac3,-10px_-10px_22px_#ffffff] sm:p-6">
+            <div>
+              <p className="text-[11px] font-bold tracking-widest uppercase text-[#0B5D43]">
+                Akses Cepat Portal
+              </p>
+              <h2 className="mt-0.5 font-serif text-lg font-bold tracking-tight text-[#063A29]">
+                Layanan &amp; Program Utama
+              </h2>
+            </div>
+
+            <div className="grid h-full flex-1 grid-cols-2 gap-3">
+              {/* 1. Pendaftaran Online */}
+              <button
+                type="button"
+                onClick={() => onNavigateTab('pendaftaran')}
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Pendaftaran Online
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">PSB Santri Baru</p>
+                </div>
+              </button>
+
+              {/* 2. Madrasah Diniyah */}
+              <button
+                type="button"
+                onClick={() => onNavigateTab('pendidikan-tsanawiyah')}
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Madrasah Diniyah
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">Tsanawiyah &amp; Aliyah</p>
+                </div>
+              </button>
+
+              {/* 3. Portal Pengurus */}
+              <a
+                href={settings.pengurusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <Shield className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ExternalLink
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Portal Pengurus
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">Dashboard Pengurus</p>
+                </div>
+              </a>
+
+              {/* 4. Sistem Madrasah */}
+              <a
+                href={settings.simMadrasahUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <Database className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ExternalLink
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Sistem Madrasah
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">Database Madrasah</p>
+                </div>
+              </a>
+
+              {/* 5. Murotilil Qur'an */}
+              <button
+                type="button"
+                onClick={() => onNavigateTab('banom-murotil')}
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Murotilil Qur'an
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">Badan Otonom Murotil</p>
+                </div>
+              </button>
+
+              {/* 6. Keasramaan */}
+              <button
+                type="button"
+                onClick={() => onNavigateTab('pendidikan-keasramaan')}
+                className="neu-surface-raised group flex min-h-[82px] flex-col justify-between rounded-2xl p-3.5 text-left transition-transform duration-200 will-change-transform hover:-translate-y-1 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5D43]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-300/60 bg-gradient-to-br from-[#0F7A57] to-[#084B36] text-amber-200 shadow-sm">
+                    <Building2 className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-[#0B5D43] transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-2.5 min-w-0">
+                  <p className="font-serif truncate text-xs font-bold text-[#063A29] sm:text-[13px]">
+                    Keasramaan
+                  </p>
+                  <p className="truncate text-[10.5px] text-slate-600">Program Asrama Santri</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </CascadeCard>
+      </section>
 
       {/* Section Slider Berita Otomatis (Auto-Play 4 Detik) */}
       <div id="jelajahi-portal-konten">

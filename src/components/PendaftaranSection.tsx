@@ -111,14 +111,34 @@ export function PendaftaranSection({
     if (!adminToken) return;
     setLoadingPendaftar(true);
     try {
+      let localRows: PendaftarRecord[] = [];
+      try {
+        const storedRaw = window.localStorage.getItem('almaliki_psb_pendaftar_cache');
+        if (storedRaw) {
+          const parsed = JSON.parse(storedRaw);
+          if (Array.isArray(parsed)) localRows = parsed;
+        }
+      } catch {
+        // Abaikan cache lokal yang rusak
+      }
+
       const [apiRes, supaRows] = await Promise.all([
         fetch('/api/pendaftar', {
           headers: { Authorization: `Bearer ${adminToken}` },
-        }),
+        }).catch(() => null),
         fetchPendaftarFromSupabase(),
       ]);
-      const apiJson = apiRes.ok ? await apiRes.json() : { data: [] };
-      const localRows: PendaftarRecord[] = Array.isArray(apiJson.data) ? apiJson.data : [];
+
+      if (
+        apiRes &&
+        apiRes.ok &&
+        (apiRes.headers.get('content-type') || '').includes('application/json')
+      ) {
+        const apiJson = await apiRes.json();
+        if (Array.isArray(apiJson.data)) {
+          localRows = apiJson.data;
+        }
+      }
 
       if (supaRows && supaRows.length > 0) {
         const seen = new Set(supaRows.map((r) => r.no_pendaftaran));
@@ -243,21 +263,49 @@ export function PendaftaranSection({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/pendaftar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          synced_to_supabase: isSupabaseConfigured(),
-        }),
-      });
-
-      const payload = await res.json();
-      if (!res.ok) {
-        throw new Error(payload?.error || 'Gagal menyimpan pendaftaran.');
+      let savedRecord: PendaftarRecord | null = null;
+      try {
+        const res = await fetch('/api/pendaftar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...form,
+            synced_to_supabase: isSupabaseConfigured(),
+          }),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const payload = await res.json();
+          if (!res.ok) {
+            throw new Error(payload?.error || 'Gagal menyimpan pendaftaran.');
+          }
+          savedRecord = payload.data as PendaftarRecord;
+        }
+      } catch (apiErr) {
+        if (apiErr instanceof Error && apiErr.message !== 'Failed to fetch') {
+          throw apiErr;
+        }
       }
 
-      const savedRecord: PendaftarRecord = payload.data;
+      if (!savedRecord) {
+        const year = new Date().getFullYear();
+        const suffix = String(Math.floor(1000 + Math.random() * 9000));
+        savedRecord = {
+          id: `psb-${Date.now()}`,
+          no_pendaftaran: `PSB-${year}-${suffix}`,
+          nama_lengkap: form.nama_lengkap.trim(),
+          nik: form.nik.trim(),
+          tempat_lahir: form.tempat_lahir.trim(),
+          tanggal_lahir: form.tanggal_lahir,
+          asal_sekolah: form.asal_sekolah.trim(),
+          pilihan_kelas: form.pilihan_kelas,
+          alamat_lengkap: form.alamat_lengkap.trim(),
+          nama_wali: form.nama_wali.trim(),
+          no_wa_wali: form.no_wa_wali.trim(),
+          created_at: new Date().toISOString(),
+          synced_to_supabase: false,
+        };
+      }
 
       let supabaseSynced = false;
       if (isSupabaseConfigured()) {
@@ -265,10 +313,24 @@ export function PendaftaranSection({
         supabaseSynced = supaResult.ok;
       }
 
-      setSubmittedRecord({
+      const finalRecord: PendaftarRecord = {
         ...savedRecord,
         synced_to_supabase: supabaseSynced,
-      });
+      };
+
+      try {
+        const existingRaw = window.localStorage.getItem('almaliki_psb_pendaftar_cache');
+        const existing: PendaftarRecord[] = existingRaw ? JSON.parse(existingRaw) : [];
+        const nextCache = [
+          finalRecord,
+          ...existing.filter((item) => item.no_pendaftaran !== finalRecord.no_pendaftaran),
+        ].slice(0, 100);
+        window.localStorage.setItem('almaliki_psb_pendaftar_cache', JSON.stringify(nextCache));
+      } catch {
+        // Abaikan bila localStorage penuh/diblokir
+      }
+
+      setSubmittedRecord(finalRecord);
       onRegistrationSuccess();
 
       const buktiEl = document.getElementById('kartu-bukti-pendaftaran');

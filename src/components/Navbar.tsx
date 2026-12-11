@@ -95,7 +95,7 @@ export function Navbar({
   const isPendidikanActive = PENDIDIKAN_TABS.includes(activeTab);
 
   const tabClass = (isActive: boolean) =>
-    `relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full px-3 py-1 text-[11.5px] xl:text-[12.5px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+    `relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full px-2 xl:px-2.5 2xl:px-3 py-1 text-[11px] xl:text-[12px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
       isActive
         ? 'text-white font-semibold'
         : 'text-white/90 hover:bg-white/10 hover:text-white'
@@ -110,7 +110,7 @@ export function Navbar({
 
   return (
     <header
-      className={`no-print fixed top-3 left-1/2 flex w-max max-w-[94vw] -translate-x-1/2 flex-col items-center overflow-visible transition-opacity duration-300 sm:top-4 ${
+      className={`no-print fixed top-3 left-1/2 flex w-max max-w-[97vw] -translate-x-1/2 flex-col items-center overflow-visible transition-opacity duration-300 sm:top-4 ${
         introStage !== 'ready' ? 'z-[9990]' : 'z-50'
       } ${isSplashLoading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
     >
@@ -127,7 +127,7 @@ export function Navbar({
             isCompactLanding
               ? 'h-[46px] w-fit max-w-[72px] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
               : isExpandedDesktop
-                ? 'h-[46px] max-w-[min(94vw,1240px)] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
+                ? 'h-[46px] max-w-[min(97vw,1380px)] overflow-visible border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 xl:px-4 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)]'
                 : 'h-[46px] max-w-[230px] cursor-pointer overflow-hidden border-x border-t border-emerald-200/60 border-x-emerald-400/25 border-b-[3px] border-b-[#021B13] bg-gradient-to-b from-[#117D5A] via-[#09523B] to-[#053526] px-3.5 py-1.5 shadow-[0_14px_30px_rgba(3,30,21,0.35)] hover:scale-[1.01]'
           }`}
         >
@@ -175,7 +175,7 @@ export function Navbar({
             aria-hidden={!isExpandedDesktop}
             className={`flex items-center whitespace-nowrap transition-[max-width,margin] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[max-width] ${
               isExpandedDesktop
-                ? `ml-2 max-w-[1320px] xl:ml-3 ${
+                ? `ml-2 max-w-[1440px] xl:ml-3 ${
                     introStage === 'ready' ? 'overflow-visible' : 'overflow-hidden'
                   }`
                 : 'pointer-events-none ml-0 max-w-0 overflow-hidden'
@@ -349,6 +349,17 @@ export function Navbar({
                           )}
                         </AnimatePresence>
                       </div>
+
+                      <motion.button
+                        type="button"
+                        whileHover={{ x: 2 }}
+                        whileTap={{ scale: 0.97 }}
+                        transition={FIGMA_SPRING}
+                        onClick={() => handleSelect('struktur-organisasi')}
+                        className={dropdownItemClass(activeTab === 'struktur-organisasi')}
+                      >
+                        <span>5. Struktur Organisasi</span>
+                      </motion.button>
                     </div>
                   </motion.div>
                 )}
@@ -512,7 +523,36 @@ export function Navbar({
               <span className="relative z-10">Berita</span>
             </motion.button>
 
-            {/* 5. Pendaftaran Online */}
+            {/* 5. Foto Kegiatan */}
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.95 }}
+              transition={FIGMA_SPRING}
+              onClick={() => handleSelect('foto-kegiatan')}
+              aria-current={activeTab === 'foto-kegiatan' ? 'page' : undefined}
+              className={tabClass(activeTab === 'foto-kegiatan')}
+            >
+              {activeTab === 'foto-kegiatan' && <ActiveTabPill />}
+              <span className="relative z-10">Foto Kegiatan</span>
+            </motion.button>
+
+            {/* 6. Struktur Organisasi */}
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.95 }}
+              transition={FIGMA_SPRING}
+              onClick={() => handleSelect('struktur-organisasi')}
+              aria-current={activeTab === 'struktur-organisasi' ? 'page' : undefined}
+              className={tabClass(activeTab === 'struktur-organisasi')}
+            >
+              {activeTab === 'struktur-organisasi' && <ActiveTabPill />}
+              <span className="relative z-10 hidden xl:inline">Struktur Organisasi</span>
+              <span className="relative z-10 xl:hidden">Struktur</span>
+            </motion.button>
+
+            {/* 7. Pendaftaran Online */}
             <motion.button
               type="button"
               whileHover={{ y: -1 }}
@@ -523,10 +563,11 @@ export function Navbar({
               className={tabClass(activeTab === 'pendaftaran')}
             >
               {activeTab === 'pendaftaran' && <ActiveTabPill />}
-              <span className="relative z-10">Pendaftaran Online</span>
+              <span className="relative z-10 hidden xl:inline">Pendaftaran Online</span>
+              <span className="relative z-10 xl:hidden">PSB Online</span>
             </motion.button>
 
-            {/* 6. Contact Person */}
+            {/* 8. Contact Person */}
             <motion.button
               type="button"
               whileHover={{ y: -1 }}
@@ -537,7 +578,8 @@ export function Navbar({
               className={tabClass(activeTab === 'kontak')}
             >
               {activeTab === 'kontak' && <ActiveTabPill />}
-              <span className="relative z-10">Contact Person</span>
+              <span className="relative z-10 hidden xl:inline">Contact Person</span>
+              <span className="relative z-10 xl:hidden">Kontak</span>
             </motion.button>
 
             {/* 7. Pengurus */}
@@ -754,6 +796,14 @@ export function Navbar({
                         </div>
                       )}
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelect('struktur-organisasi')}
+                      className="py-2 text-left text-xs font-medium text-emerald-100 hover:text-white"
+                    >
+                      5. Struktur Organisasi
+                    </button>
                   </div>
                 )}
               </div>
@@ -842,6 +892,26 @@ export function Navbar({
                 }`}
               >
                 Berita
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelect('foto-kegiatan')}
+                className={`py-3 text-left text-sm font-medium ${
+                  activeTab === 'foto-kegiatan' ? 'font-bold text-white' : 'text-white/90'
+                }`}
+              >
+                Foto Kegiatan
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelect('struktur-organisasi')}
+                className={`py-3 text-left text-sm font-medium ${
+                  activeTab === 'struktur-organisasi' ? 'font-bold text-white' : 'text-white/90'
+                }`}
+              >
+                Struktur Organisasi
               </button>
 
               <button

@@ -4,6 +4,7 @@ import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react
 import { AdminLoginPage } from './components/AdminLoginPage';
 import { BerandaSection } from './components/BerandaSection';
 import { BeritaSection, NewsArticleReader } from './components/BeritaSection';
+import { FotoKegiatanSection } from './components/FotoKegiatanSection';
 import { InlinePhotoBadge } from './components/InlineEditorControls';
 import { KontakSection } from './components/KontakSection';
 import { LogoCrest } from './components/LogoCrest';
@@ -13,15 +14,19 @@ import { PendidikanSubPages } from './components/PendidikanSubPages';
 import { PendaftaranSection } from './components/PendaftaranSection';
 import { ProfilSection } from './components/ProfilSection';
 import { ProfilSubPages } from './components/ProfilSubPages';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { FIGMA_SPRING, GoldBatikIslamicPattern, ScrollProgressBar } from './components/SlowMoCascade';
+import { StrukturOrganisasiSection } from './components/StrukturOrganisasiSection';
 import {
   DEFAULT_PORTAL_SETTINGS,
   OFFICIAL_PONPES_LOGO_URL,
   PESANTREN_INFO,
   isLegacyOrEmptyLogoUrl,
+  isLegacyTwoPhotoKegiatanSections,
   mergePortalSettings,
 } from './data/pesantrenData';
 import {
+  fetchPendaftarFromSupabase,
   fetchPortalSettingsFromSupabase,
   isSupabaseConfigured,
   savePortalSettingsToSupabase,
@@ -29,15 +34,39 @@ import {
 } from './lib/supabaseClient';
 import type { MainTab, PortalSettings } from './types/portal';
 
+const ADMIN_AUTH_STORAGE_KEY = 'almaliki_admin_auth';
+const PORTAL_SETTINGS_STORAGE_KEY = 'almaliki_portal_settings_v2';
+
+function readCachedPortalSettings(): PortalSettings {
+  try {
+    const raw = window.localStorage.getItem(PORTAL_SETTINGS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<PortalSettings>;
+      return mergePortalSettings(DEFAULT_PORTAL_SETTINGS, parsed);
+    }
+  } catch {
+    // Abaikan cache korup atau localStorage yang dibatasi
+  }
+  return DEFAULT_PORTAL_SETTINGS;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<MainTab>('beranda');
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
   const [articleReturnTab, setArticleReturnTab] = useState<MainTab>('berita');
-  const [settings, setSettings] = useState<PortalSettings>(DEFAULT_PORTAL_SETTINGS);
+  const [settings, setSettings] = useState<PortalSettings>(() => readCachedPortalSettings());
   const [totalPendaftar, setTotalPendaftar] = useState<number>(0);
 
-  // RBAC state (token held strictly in React memory)
-  const [adminToken, setAdminToken] = useState<string | null>(null);
+  // Sesi Admin tersimpan di localStorage (almaliki_admin_auth = 'true')
+  const [adminToken, setAdminToken] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(ADMIN_AUTH_STORAGE_KEY) === 'true'
+        ? ADMIN_AUTH_STORAGE_KEY
+        : null;
+    } catch {
+      return null;
+    }
+  });
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
   // Koreografi 4 Tahap: 'loading' -> 'flying' -> 'expanding' -> 'ready'
@@ -85,16 +114,26 @@ export default function App() {
   }, [activeTab, selectedArticleId]);
 
   const loadStats = useCallback(async () => {
+    let loaded = false;
     try {
       const res = await fetch('/api/pendaftar/stats');
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
         const data = await res.json();
         if (typeof data.totalPendaftar === 'number') {
           setTotalPendaftar(data.totalPendaftar);
+          loaded = true;
         }
       }
     } catch {
-      // Abaikan bila server sedang restart
+      // Abaikan bila backend Express tidak tersedia (hosting statis Vercel)
+    }
+
+    if (!loaded && isSupabaseConfigured()) {
+      const rows = await fetchPendaftarFromSupabase();
+      if (rows) {
+        setTotalPendaftar(rows.length);
+      }
     }
   }, []);
 
@@ -118,7 +157,10 @@ export default function App() {
     }
 
     fetch('/api/portal-settings')
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        const contentType = res.headers.get('content-type') || '';
+        return res.ok && contentType.includes('application/json') ? res.json() : null;
+      })
       .then((data: Partial<PortalSettings> | null) => {
         if (active && data) {
           setSettings((prev) => mergePortalSettings(prev, data));
@@ -134,10 +176,22 @@ export default function App() {
         'logoMadrasahUrl' in rawSupa ||
         isLegacyOrEmptyLogoUrl(supaData.navbar_logo_url) ||
         isLegacyOrEmptyLogoUrl(supaData.logo_ponpes_url) ||
-        isLegacyOrEmptyLogoUrl(supaData.logo_banom_url);
+        isLegacyOrEmptyLogoUrl(supaData.logo_banom_url) ||
+        !supaData.pengurusUrl ||
+        supaData.pengurusUrl === 'https://pengurus.almaliki-pekalongan.id' ||
+        !supaData.simMadrasahUrl ||
+        supaData.simMadrasahUrl === 'https://simad.almaliki-pekalongan.id' ||
+        !Array.isArray(supaData.kegiatanSections) ||
+        isLegacyTwoPhotoKegiatanSections(supaData.kegiatanSections) ||
+        !Array.isArray(supaData.strukturOrganisasi);
 
       const upgraded = mergePortalSettings(DEFAULT_PORTAL_SETTINGS, supaData);
       setSettings(upgraded);
+      try {
+        window.localStorage.setItem(PORTAL_SETTINGS_STORAGE_KEY, JSON.stringify(upgraded));
+      } catch {
+        // Abaikan bila localStorage penuh/diblokir
+      }
 
       if (needsUpgrade && isSupabaseConfigured()) {
         void savePortalSettingsToSupabase(upgraded);
@@ -146,17 +200,25 @@ export default function App() {
 
     loadStats();
 
-    const sse = new EventSource('/api/portal-settings/stream');
-    sse.onmessage = (event) => {
-      try {
-        const incoming = JSON.parse(event.data) as Partial<PortalSettings>;
-        if (active && incoming) {
-          setSettings((prev) => mergePortalSettings(prev, incoming));
+    let sse: EventSource | null = null;
+    try {
+      sse = new EventSource('/api/portal-settings/stream');
+      sse.onmessage = (event) => {
+        try {
+          const incoming = JSON.parse(event.data) as Partial<PortalSettings>;
+          if (active && incoming) {
+            setSettings((prev) => mergePortalSettings(prev, incoming));
+          }
+        } catch {
+          // Abaikan event non-JSON
         }
-      } catch {
-        // Abaikan event non-JSON
-      }
-    };
+      };
+      sse.onerror = () => {
+        sse?.close();
+      };
+    } catch {
+      // Abaikan bila SSE tidak didukung di hosting statis
+    }
 
     const unsubSupa = subscribePortalSettingsRealtime((incoming) => {
       if (active && incoming) {
@@ -166,7 +228,7 @@ export default function App() {
 
     return () => {
       active = false;
-      sse.close();
+      sse?.close();
       unsubSupa();
     };
   }, [loadStats]);
@@ -183,12 +245,22 @@ export default function App() {
   };
 
   const handleAuthenticated = (token: string) => {
+    try {
+      window.localStorage.setItem(ADMIN_AUTH_STORAGE_KEY, 'true');
+    } catch {
+      // Abaikan bila localStorage diblokir
+    }
     setAdminToken(token);
     setSelectedArticleId(null);
     setActiveTab('beranda');
   };
 
   const handleLogoutAdmin = () => {
+    try {
+      window.localStorage.removeItem(ADMIN_AUTH_STORAGE_KEY);
+    } catch {
+      // Abaikan bila localStorage diblokir
+    }
     setAdminToken(null);
     if (activeTab === 'login') {
       setActiveTab('beranda');
@@ -199,33 +271,47 @@ export default function App() {
     async (partial: Partial<PortalSettings>) => {
       if (!adminToken) return;
       const merged: PortalSettings = mergePortalSettings(settings, partial);
+      let updated: PortalSettings = merged;
 
-      const res = await fetch('/api/portal-settings', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${adminToken}`,
-        },
-        body: JSON.stringify(merged),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 401) {
-          setAdminToken(null);
-          setActiveTab('login');
+      try {
+        const res = await fetch('/api/portal-settings', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${adminToken}`,
+          },
+          body: JSON.stringify(merged),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data?.settings) {
+            updated = mergePortalSettings(DEFAULT_PORTAL_SETTINGS, data.settings);
+          }
         }
-        throw new Error(data?.error || 'Gagal menyimpan perubahan.');
+      } catch {
+        // Hosting statis Vercel tidak memiliki endpoint /api/portal-settings
       }
-
-      const updated: PortalSettings = mergePortalSettings(DEFAULT_PORTAL_SETTINGS, data.settings);
-      setSettings(updated);
 
       if (isSupabaseConfigured()) {
-        await savePortalSettingsToSupabase(updated);
+        const supaRes = await savePortalSettingsToSupabase(updated);
+        if (!supaRes.ok) {
+          throw new Error(supaRes.error || 'Gagal menyimpan perubahan ke Supabase.');
+        }
       }
 
-      setSaveNotice('Perubahan tersimpan real-time.');
+      setSettings(updated);
+      try {
+        window.localStorage.setItem(PORTAL_SETTINGS_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Abaikan bila kuota localStorage penuh
+      }
+
+      setSaveNotice(
+        isSupabaseConfigured()
+          ? 'Perubahan tersimpan real-time.'
+          : 'Perubahan tersimpan di browser ini.'
+      );
       setTimeout(() => setSaveNotice(null), 2500);
     },
     [adminToken, settings]
@@ -425,6 +511,22 @@ export default function App() {
                           />
                         )}
 
+                        {activeTab === 'foto-kegiatan' && (
+                          <FotoKegiatanSection
+                            settings={settings}
+                            adminToken={adminToken}
+                            onSaveSettings={handleSaveSettings}
+                          />
+                        )}
+
+                        {activeTab === 'struktur-organisasi' && (
+                          <StrukturOrganisasiSection
+                            settings={settings}
+                            adminToken={adminToken}
+                            onSaveSettings={handleSaveSettings}
+                          />
+                        )}
+
                         {activeTab === 'pendaftaran' && (
                           <PendaftaranSection
                             settings={settings}
@@ -481,6 +583,7 @@ export default function App() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4">
+                    <PWAInstallButton />
                     <p className="text-xs text-emerald-100/85">
                       {PESANTREN_INFO.tahunAjaran} <span aria-hidden="true">·</span> Kota Pekalongan
                     </p>

@@ -13,6 +13,8 @@ export type MainTab =
   | 'pendidikan-murotil'
   | 'pendidikan-keasramaan'
   | 'berita'
+  | 'foto-kegiatan'
+  | 'struktur-organisasi'
   | 'pendaftaran'
   | 'kontak'
   | 'login';
@@ -22,6 +24,37 @@ export type UserRole = 'guest' | 'admin';
 export interface GaleriItem {
   url: string;
   caption: string;
+}
+
+export interface FotoKegiatanItem {
+  id: string;
+  url: string;
+  caption: string;
+}
+
+export interface KegiatanSectionItem {
+  id: string;
+  judul: string;
+  deskripsi: string;
+  fotoItems: FotoKegiatanItem[];
+}
+
+export type StrukturTier =
+  | 'pengasuh'
+  | 'yayasan'
+  | 'pimpinan'
+  | 'sekretaris_bendahara'
+  | 'dewan_pendidikan'
+  | 'dewan_keamanan'
+  | 'dewan_perlengkapan';
+
+export interface StrukturOrganisasiMember {
+  id: string;
+  tier: StrukturTier;
+  peranKelompok: string;
+  nama: string;
+  jabatan: string;
+  fotoUrl: string;
 }
 
 export interface BeritaItem {
@@ -101,6 +134,12 @@ export interface LbmContent {
   galeriItems: GaleriItem[];
 }
 
+export interface PageHeaderContent {
+  badge: string;
+  judul: string;
+  deskripsi: string;
+}
+
 export interface PortalSettings {
   // Foto & Visual (3 Properti Logo Terpisah Permanen)
   navbar_logo_url: string;
@@ -145,6 +184,10 @@ export interface PortalSettings {
   keasramaanContent: KeasramaanContent;
   beritaItems: BeritaItem[];
   prestasiItems: PrestasiItem[];
+  kegiatanSections: KegiatanSectionItem[];
+  strukturOrganisasi: StrukturOrganisasiMember[];
+  fotoKegiatanHeader: PageHeaderContent;
+  strukturOrganisasiHeader: PageHeaderContent;
 }
 
 export interface AdminStatus {
